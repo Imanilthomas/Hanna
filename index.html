@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hanna Thrives Maths!" />
+  <meta name="theme-color" content="#ffe4f0" />
+  <title>Hanna Thrives Maths! — CBSE Class 9 Maths (Ganita Manjari Part I &amp; II)</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff2e93'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='112' font-family='system-ui,sans-serif' font-weight='900' font-size='78' fill='white' text-anchor='middle'%3E%CF%809%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root, [data-theme="blossom"] {
+      --bg: linear-gradient(145deg, #ffd6e8 0%, #ffeaf3 50%, #fce7f3 100%);
+      --shell: #fff0f6;
+      --bar-bg: rgba(255, 240, 246, 0.96);
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-soft: rgba(255, 228, 240, 0.65);
+      --border: rgba(219, 39, 119, 0.22);
+      --text: #111827;
+      --muted: #374151;
+      --accent: #db2777;
+      --accent-2: #ec4899;
+      --accent-grad: linear-gradient(135deg, #ec4899, #db2777);
+      --g0: linear-gradient(155deg, #ffe4f1 0%, #fbcfe8 52%, #f9a8d4 100%);
+      --g1: linear-gradient(155deg, #fce7f3 0%, #fbcfe8 50%, #e9d5ff 100%);
+      --g2: linear-gradient(155deg, #fff1f2 0%, #fecdd3 50%, #fde68a 100%);
+      --g3: linear-gradient(155deg, #fdf2f8 0%, #f5d0fe 52%, #fbcfe8 100%);
+      --g4: linear-gradient(155deg, #ffe4e6 0%, #fbcfe8 50%, #fed7aa 100%);
+      --g5: linear-gradient(155deg, #fce7f3 0%, #e0e7ff 52%, #fbcfe8 100%);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    [data-theme="lemonade"] {
+      --bg: linear-gradient(145deg, #ffe4e6 0%, #fff1f2 50%, #ffedd5 100%);
+      --shell: #fff5f7;
+      --bar-bg: rgba(255, 245, 247, 0.96);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-soft: rgba(254, 205, 211, 0.55);
+      --border: rgba(225, 29, 72, 0.22);
+      --text: #0f172a;
+      --muted: #334155;
+      --accent: #e11d48;
+      --accent-2: #f43f5e;
+      --accent-grad: linear-gradient(135deg, #f43f5e, #fb923c);
+      --g0: linear-gradient(155deg, #ffe4e6 0%, #fecdd3 52%, #fed7aa 100%);
+      --g1: linear-gradient(155deg, #fff1f2 0%, #fbcfe8 50%, #fef08a 100%);
+      --g2: linear-gradient(155deg, #ffe4e6 0%, #fda4af 48%, #fde68a 100%);
+      --g3: linear-gradient(155deg, #fff7ed 0%, #fed7aa 48%, #fbcfe8 100%);
+      --g4: linear-gradient(155deg, #ffe4e6 0%, #fecdd3 55%, #f9a8d4 100%);
+      --g5: linear-gradient(155deg, #fef2f2 0%, #fecdd3 50%, #fde68a 100%);
+    }
+    [data-theme="cotton"] {
+      --bg: linear-gradient(145deg, #fbcfe8 0%, #fdf2f8 50%, #e0f2fe 100%);
+      --shell: #fdf2f8;
+      --bar-bg: rgba(253, 242, 248, 0.96);
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-soft: rgba(245, 208, 254, 0.52);
+      --border: rgba(192, 38, 211, 0.22);
+      --text: #111827;
+      --muted: #374151;
+      --accent: #c026d3;
+      --accent-2: #ec4899;
+      --accent-grad: linear-gradient(135deg, #ec4899, #a855f7);
+      --g0: linear-gradient(155deg, #fce7f3 0%, #f5d0fe 52%, #bae6fd 100%);
+      --g1: linear-gradient(155deg, #fdf2f8 0%, #e0f2fe 50%, #fbcfe8 100%);
+      --g2: linear-gradient(155deg, #fae8ff 0%, #fbcfe8 52%, #ddd6fe 100%);
+      --g3: linear-gradient(155deg, #fce7f3 0%, #ddd6fe 50%, #bae6fd 100%);
+      --g4: linear-gradient(155deg, #fdf2f8 0%, #f9a8d4 52%, #e9d5ff 100%);
+      --g5: linear-gradient(155deg, #f5f3ff 0%, #fbcfe8 52%, #bae6fd 100%);
+    }
+    [data-theme="peony"] {
+      --bg: linear-gradient(145deg, #fce7f3 0%, #fff7fa 100%);
+      --shell: #fff7fa;
+      --bar-bg: rgba(255, 247, 250, 0.98);
+      --surface: #ffffff;
+      --surface-soft: #fce7f3;
+      --border: rgba(219, 39, 119, 0.28);
+      --text: #0a0a0a;
+      --muted: #262626;
+      --accent: #be185d;
+      --accent-2: #ec4899;
+      --accent-grad: linear-gradient(135deg, #db2777, #be185d);
+      --g0: linear-gradient(155deg, #ffffff 0%, #fff0f6 55%, #fce7f3 100%);
+      --g1: linear-gradient(155deg, #fff7fa 0%, #fce7f3 100%);
+      --g2: linear-gradient(155deg, #ffffff 0%, #ffe4f0 100%);
+      --g3: linear-gradient(155deg, #fff5f9 0%, #fbcfe8 100%);
+      --g4: linear-gradient(155deg, #ffffff 0%, #fce7f3 100%);
+      --g5: linear-gradient(155deg, #fff7fa 0%, #ffe4f1 100%);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    .app-frame {
+      position: relative;
+      width: 100%; max-width: 560px; height: 100%; margin: 0 auto;
+      background: var(--shell);
+      display: flex; flex-direction: column;
+      box-shadow: 0 0 60px rgba(219, 39, 119, 0.16);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+    /* Top Header */
+    .top-bar {
+      padding: calc(9px + var(--safe-top)) 13px 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--border);
+      z-index: 20; flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: var(--accent-grad);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 15px; color: #fff;
+      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.28); flex-shrink: 0;
+    }
+    .brand-title { font-size: 15.5px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .top-pills { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 4px 8px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text); cursor: pointer;
+    }
+    .pill-streak { background: #fff1f2; border-color: #fda4af; color: #9f1239; }
+    .pill-xp { background: #fdf2f8; border-color: #f9a8d4; color: #831843; }
+    .pill-offline { background: #fce7f3; border-color: #f472b6; color: #111827; font-size: 11px; }
+
+    /* Live Theme Switcher Bar */
+    .theme-strip {
+      display: flex; align-items: center; gap: 6px; padding: 6px 13px;
+      overflow-x: auto; scrollbar-width: none;
+      background: rgba(255, 255, 255, 0.72);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .theme-strip::-webkit-scrollbar { display: none; }
+    .theme-lbl { font-size: 10.5px; font-weight: 900; color: var(--muted); white-space: nowrap; }
+    .theme-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+      background: #ffffff; color: #111827;
+      border: 1.5px solid rgba(219, 39, 119, 0.25);
+      white-space: nowrap; transition: all 0.14s;
+    }
+    .theme-pill.active {
+      background: var(--accent-grad); color: #ffffff; border-color: transparent;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.3);
+    }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); display: inline-block; }
+
+    /* Stories Bar */
+    .stories-strip {
+      display: flex; gap: 10px; padding: 8px 13px 7px;
+      overflow-x: auto; scrollbar-width: none;
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .stories-strip::-webkit-scrollbar { display: none; }
+    .story-btn {
+      background: none; border: none; padding: 0; color: var(--text);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; flex-shrink: 0; width: 62px;
+    }
+    .story-ring {
+      width: 48px; height: 48px; border-radius: 50%; padding: 2.5px;
+      background: linear-gradient(135deg, #ec4899, #f43f5e, #f59e0b);
+      display: grid; place-items: center; transition: transform 0.15s;
+    }
+    .story-btn:active .story-ring { transform: scale(0.92); }
+    .story-ring.seen { background: rgba(156, 163, 175, 0.55); }
+    .story-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: #ffffff; border: 2px solid var(--shell);
+      display: grid; place-items: center; font-size: 19px;
+    }
+    .story-label {
+      font-size: 10px; font-weight: 700; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62px;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex; gap: 6px; padding: 6px 13px;
+      overflow-x: auto; scrollbar-width: none;
+      background: rgba(255, 255, 255, 0.55);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text); font-size: 11.5px; font-weight: 800;
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      white-space: nowrap; transition: all 0.15s;
+    }
+    .chip.active {
+      background: var(--accent-grad);
+      color: #ffffff; border-color: transparent;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.28);
+    }
+
+    /* Main Views */
+    .view { flex: 1; min-height: 0; display: none; position: relative; }
+    .view.active { display: flex; flex-direction: column; }
+
+    /* Vertical Swipe Reels Feed */
+    .reels-feed {
+      flex: 1; overflow-y: scroll;
+      scroll-snap-type: y mandatory; scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .reels-feed::-webkit-scrollbar { display: none; }
+    .reel-slide {
+      height: 100%; min-height: 100%;
+      scroll-snap-align: start; scroll-snap-stop: always;
+      padding: 9px 11px 11px; display: flex; position: relative;
+    }
+    .reel-card {
+      position: relative; width: 100%; height: 100%;
+      border-radius: 24px; padding: 13px 58px 13px 14px;
+      display: flex; flex-direction: column; gap: 8px;
+      overflow-y: auto; scrollbar-width: none;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 10px 28px rgba(219, 39, 119, 0.13);
+      color: var(--text);
+    }
+    .reel-card::-webkit-scrollbar { display: none; }
+
+    /* Light Pink Pastel Gradients */
+    .grad-0 { background: var(--g0); }
+    .grad-1 { background: var(--g1); }
+    .grad-2 { background: var(--g2); }
+    .grad-3 { background: var(--g3); }
+    .grad-4 { background: var(--g4); }
+    .grad-5 { background: var(--g5); }
+
+    .reel-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .badge {
+      font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(17, 24, 39, 0.14);
+      color: #111827; letter-spacing: 0.1px;
+    }
+    .badge-pdf { background: #dcfce7; border-color: #86efac; color: #14532d; }
+    .badge-comp { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
+    .badge-weak { background: #ffe4e6; border-color: #fb7185; color: #9f1239; }
+
+    .reel-title {
+      margin: 0; font-size: 18px; font-weight: 900; line-height: 1.18;
+      letter-spacing: -0.3px; color: #0a0a0a;
+    }
+    .reel-hook { margin: 0; font-size: 12.8px; line-height: 1.38; color: #1f2937; font-weight: 600; }
+
+    /* Interactive Micro-Lab Box */
+    .lab-box {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1.5px solid rgba(219, 39, 119, 0.2);
+      border-radius: 16px; padding: 10px 12px;
+      color: #111827;
+    }
+    .lab-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--accent); margin-bottom: 6px;
+    }
+    .lab-controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 6px; }
+    .slider-row {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      font-size: 12px; font-weight: 800; color: #111827;
+    }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; height: 6px; }
+    .lab-readout {
+      margin-top: 6px; padding: 7px 10px; border-radius: 10px;
+      background: var(--surface-soft); font-size: 12px; font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #111827; line-height: 1.35; border: 1px solid rgba(219, 39, 119, 0.16);
+    }
+    .mini-btn {
+      background: #ffffff; color: #111827;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .mini-btn:active { transform: scale(0.96); }
+    .mini-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    /* Inline Quick Exam Check */
+    .quiz-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(219, 39, 119, 0.22);
+      border-radius: 16px; padding: 10px 12px; margin-top: auto;
+      color: #111827;
+    }
+    .quiz-q { font-size: 12.8px; font-weight: 900; line-height: 1.35; margin: 0 0 8px; color: #0a0a0a; }
+    .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .opt-btn {
+      text-align: left; padding: 8px 9px; border-radius: 11px;
+      border: 1.5px solid rgba(219, 39, 119, 0.22);
+      background: #fff5f9; color: #111827;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      transition: all 0.14s; line-height: 1.25;
+    }
+    .opt-btn:hover { background: #fce7f3; }
+    .opt-btn.correct { background: #bbf7d0; border-color: #16a34a; color: #052e16; }
+    .opt-btn.wrong { background: #fecdd3; border-color: #e11d48; color: #4c0519; }
+    .quiz-feedback {
+      margin-top: 7px; font-size: 12px; font-weight: 700; line-height: 1.35;
+      padding: 7px 9px; border-radius: 10px; display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .quiz-feedback.bad { background: #ffe4e6; color: #881337; border: 1px solid #fda4af; }
+
+    /* Right Floating Instagram Action Rail */
+    .action-rail {
+      position: absolute; right: 17px; bottom: 20px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 10;
+    }
+    .rail-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--border);
+      color: #111827; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      cursor: pointer; font-size: 17px;
+      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.16);
+      transition: transform 0.14s, background 0.14s;
+    }
+    .rail-btn:active { transform: scale(0.88); }
+    .rail-btn.liked { background: #fecdd3; border-color: #e11d48; }
+    .rail-btn.saved { background: #fef3c7; border-color: #d97706; }
+    .rail-btn.flagged { background: #fda4af; border-color: #be123c; }
+    .rail-btn.tutor-cta { background: var(--accent-grad); border-color: transparent; color: #fff; }
+    .rail-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .rail-lbl { font-size: 9.5px; font-weight: 900; color: #111827; background: rgba(255,255,255,0.72); padding: 0 4px; border-radius: 6px; }
+
+    /* Scrollable Views */
+    .scroll-pane { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 13px 14px; color: var(--text);
+    }
+    .section-h {
+      font-size: 12px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.6px; color: var(--accent); margin: 4px 0 0;
+    }
+    .ch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border-radius: 15px;
+      background: #ffffff; border: 1.5px solid var(--border);
+      cursor: pointer; transition: background 0.12s;
+    }
+    .ch-row:hover { background: #fff0f6; }
+    .ch-num {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 900; font-size: 13px;
+      background: var(--accent-grad); color: #ffffff;
+    }
+    .ch-num.p2 { background: linear-gradient(135deg, #f43f5e, #fb7185); color: #ffffff; }
+    .ch-info { flex: 1; min-width: 0; }
+    .ch-name { font-size: 13.5px; font-weight: 900; color: #111827; line-height: 1.25; }
+    .ch-meta { font-size: 11px; color: #374151; font-weight: 600; margin-top: 2px; }
+    .ch-go {
+      font-size: 11.5px; font-weight: 800; padding: 6px 10px; border-radius: 999px;
+      background: #fce7f3; color: #111827; border: 1px solid var(--border); cursor: pointer;
+    }
+
+    /* Chat Tutor UI (Tanya) */
+    .tutor-header {
+      padding: 10px 14px; background: var(--bar-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      flex-shrink: 0; color: var(--text);
+    }
+    .tutor-msgs {
+      flex: 1; overflow-y: auto; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .msg {
+      max-width: 88%; padding: 10px 13px; border-radius: 18px;
+      font-size: 13px; line-height: 1.48; white-space: pre-line;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-bottom-left-radius: 6px; color: #111827;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent-grad);
+      border-bottom-right-radius: 6px; color: #ffffff; font-weight: 700;
+    }
+    .msg-tag {
+      display: inline-block; font-size: 10px; font-weight: 900;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
+      background: #fce7f3; color: #9d174d;
+    }
+    .tutor-chips {
+      display: flex; gap: 6px; padding: 7px 14px; overflow-x: auto;
+      scrollbar-width: none; border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.7); flex-shrink: 0;
+    }
+    .tutor-chips::-webkit-scrollbar { display: none; }
+    .tutor-input-row {
+      display: flex; gap: 8px; padding: 8px 12px 10px;
+      background: var(--bar-bg);
+      border-top: 1px solid var(--border); flex-shrink: 0;
+    }
+    .tutor-input {
+      flex: 1; background: #ffffff; color: #111827;
+      border: 1.5px solid var(--border); border-radius: 999px;
+      padding: 10px 14px; font-size: 13.5px; outline: none; font-weight: 600;
+    }
+    .tutor-input::placeholder { color: #6b7280; }
+    
+    .coach-step-badge {
+      display: inline-block; font-size: 10px; font-weight: 900;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
+      background: var(--accent-grad); color: #ffffff;
+    }
+    .coach-why {
+      margin-top: 7px; padding: 7px 10px; border-radius: 11px;
+      background: #fff0f6; border: 1px dashed var(--accent);
+      font-size: 12px; color: #111827; font-weight: 600;
+    }
+    .coach-actions {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+    .coach-btn {
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; border: 1.5px solid var(--border); background: #fff5f9; color: #111827;
+    }
+    .coach-btn.primary {
+      background: var(--accent-grad); color: #ffffff; border-color: transparent;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
+    }
+
+    .tutor-send {
+      background: var(--accent-grad);
+      color: #ffffff; border: none; border-radius: 999px;
+      padding: 0 16px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Exam Sprint UI */
+    .exam-hero { background: var(--g0); border: 1.5px solid var(--border); border-radius: 20px; padding: 16px; color: #111827; }
+    .exam-btn {
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: none;
+      font-size: 14px; font-weight: 800; cursor: pointer; color: #ffffff;
+      background: var(--accent-grad);
+      box-shadow: 0 5px 16px rgba(219, 39, 119, 0.28); margin-top: 8px;
+    }
+    .exam-btn.secondary { background: #ffffff; color: #111827; border: 1.5px solid var(--border); box-shadow: none; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-tile {
+      background: #ffffff; border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 10px; text-align: center;
+    }
+    .stat-val { font-size: 20px; font-weight: 900; color: #111827; }
+    .stat-lbl { font-size: 10.5px; font-weight: 800; color: #4b5563; margin-top: 2px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(8px + var(--safe-bottom));
+      background: var(--bar-bg);
+      border-top: 1px solid var(--border);
+      z-index: 20; flex-shrink: 0;
+    }
+    .nav-btn {
+      background: none; border: none; color: #4b5563;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 2px; border-radius: 12px; cursor: pointer;
+      font-size: 10px; font-weight: 800; position: relative;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn.active { color: #111827; background: #fce7f3; border: 1px solid var(--border); }
+    .nav-dot {
+      position: absolute; top: 3px; right: 14%;
+      min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+      background: #e11d48; color: #ffffff; font-size: 9.5px; font-weight: 900;
+      display: none; place-items: center;
+    }
+    .nav-dot.show { display: grid; }
+
+    /* Modals & Drawers */
+    .overlay {
+      position: absolute; inset: 0; background: rgba(17, 24, 39, 0.45);
+      backdrop-filter: blur(6px); z-index: 50;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .overlay.open { display: flex; }
+    .overlay.center { align-items: center; padding: 16px; }
+    .sheet {
+      width: 100%; max-height: 82%; overflow-y: auto;
+      background: #fff5f9; border-top: 2px solid var(--border);
+      border-radius: 24px 24px 0 0; padding: 16px 18px calc(20px + var(--safe-bottom));
+      color: #111827;
+    }
+    .story-modal {
+      width: 100%; max-width: 440px; border-radius: 24px;
+      padding: 18px; position: relative; color: #111827;
+      background: var(--g0) !important;
+      border: 2px solid var(--border);
+      box-shadow: 0 24px 60px rgba(219, 39, 119, 0.25);
+    }
+    .story-bars { display: flex; gap: 4px; margin-bottom: 14px; }
+    .story-bar-seg { flex: 1; height: 4px; border-radius: 4px; background: rgba(17, 24, 39, 0.16); overflow: hidden; }
+    .story-bar-seg.done { background: var(--accent); }
+    .story-bar-seg.curr { background: #111827; }
+
+    .toast {
+      position: absolute; top: 68px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      background: #111827; color: #ffffff;
+      padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22); opacity: 0; pointer-events: none;
+      transition: all 0.22s; z-index: 60; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    svg.viz { width: 100%; height: auto; display: block; border-radius: 10px; background: #fff5f9; border: 1px solid rgba(219, 39, 119, 0.18); }
+    .bar-track { height: 10px; border-radius: 999px; background: rgba(219, 39, 119, 0.15); overflow: hidden; display: flex; }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">π9</div>
+        <div>
+          <div class="brand-title">Hanna Thrives Maths!</div>
+          <div class="brand-sub">CBSE 9 • Ganita Manjari Part I &amp; II</div>
+        </div>
+      </div>
+      <div class="top-pills">
+        <button class="pill pill-streak" id="btn-streak" title="Daily Streak">🔥 <span id="streak-val">1</span>d</button>
+        <button class="pill pill-xp" id="btn-xp" title="Total XP">⚡ <span id="xp-val">0</span> XP</button>
+        <button class="pill pill-offline" id="btn-install" title="iPad Offline Mode">📲 iPad</button>
+      </div>
+    </header>
+
+    <!-- Light Pink Theme Options Selector -->
+    <div class="theme-strip" id="theme-strip">
+      <span class="theme-lbl">🎨 Pink Theme:</span>
+      <button class="theme-pill active" data-set-theme="blossom"><span class="swatch" style="background:#fbcfe8;"></span>Blossom Pink</button>
+      <button class="theme-pill" data-set-theme="lemonade"><span class="swatch" style="background:#fecdd3;"></span>Rose Lemonade</button>
+      <button class="theme-pill" data-set-theme="cotton"><span class="swatch" style="background:#f5d0fe;"></span>Cotton Candy</button>
+      <button class="theme-pill" data-set-theme="peony"><span class="swatch" style="background:#fff0f6;"></span>Peony Minimal</button>
+    </div>
+
+    <!-- Stories Strip -->
+    <div class="stories-strip" id="stories-strip"></div>
+
+    <!-- Filter Chips -->
+    <div class="filter-bar" id="filter-bar"></div>
+
+    <!-- VIEW 1: REELS FEED -->
+    <main class="view active" id="view-reels">
+      <div class="reels-feed" id="reels-feed"></div>
+    </main>
+
+    <!-- VIEW 2: CHAPTERS MAP -->
+    <section class="view" id="view-chapters">
+      <div class="scroll-pane" id="chapters-pane"></div>
+    </section>
+
+    <!-- VIEW 3: OFFLINE AI MATH TUTOR -->
+    <section class="view" id="view-tutor">
+      <div class="tutor-header">
+        <div>
+          <div style="font-size:14.5px;font-weight:900;">🤖 Tanya — Offline Doubt Tutor</div>
+          <div style="font-size:11px;color:#4b5563;">1-on-1 Step-by-Step Maths Coach • All 14 Chapters Offline</div>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <button class="mini-btn active" id="tutor-mode-btn" title="Switch between Full Steps and Socratic Hints">Mode: Steps</button>
+          <button class="mini-btn" id="tutor-clear-btn" title="Clear Chat">🗑️</button>
+        </div>
+      </div>
+      <div class="tutor-msgs" id="tutor-msgs"></div>
+      <div class="tutor-chips" id="tutor-chips"></div>
+      <div class="tutor-input-row">
+        <input type="text" class="tutor-input" id="tutor-input" placeholder="Type a problem e.g. solve 3x+5=20, gcd(48,18), heron 5 12 13..." />
+        <button class="tutor-send" id="tutor-send">Ask</button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: EXAM LAB -->
+    <section class="view" id="view-exam">
+      <div class="scroll-pane" id="exam-pane"></div>
+    </section>
+
+    <!-- VIEW 5: SAVED & WEAK SPOTS -->
+    <section class="view" id="view-saved">
+      <div class="scroll-pane" id="saved-pane"></div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="reels"><span class="ico">🎬</span><span>Reels</span></button>
+      <button class="nav-btn" data-tab="chapters"><span class="ico">📚</span><span>Chapters</span></button>
+      <button class="nav-btn" data-tab="tutor"><span class="ico">🤖</span><span>Tanya</span></button>
+      <button class="nav-btn" data-tab="exam"><span class="ico">🎯</span><span>Exam Lab</span></button>
+      <button class="nav-btn" data-tab="saved">
+        <span class="ico">🚩</span><span>Weak &amp; Saved</span>
+        <span class="nav-dot" id="weak-badge">0</span>
+      </button>
+    </nav>
+
+    <!-- Slide-up Steps / Think & Reflect Drawer -->
+    <div class="overlay" id="drawer-overlay">
+      <div class="sheet" id="drawer-content"></div>
+    </div>
+
+    <!-- Story Viewer Modal -->
+    <div class="overlay center" id="story-overlay">
+      <div class="story-modal" id="story-modal"></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+  (function() {
+    // =========================================================================
+    // 1. COMPLETE 14-CHAPTER GANITA MANJARI (PART I + PART II PDFs)
+    // =========================================================================
+    const CHAPTERS = [
+      // Part I (from uploaded iemh1dd.zip)
+      { id: 'ch1', num: 1, part: 1, unit: 'Coordinate Geometry', marks: 4, title: 'Orienting Yourself: The Use of Coordinates', pdf: true },
+      { id: 'ch2', num: 2, part: 1, unit: 'Algebra', marks: 20, title: 'Introduction to Linear Polynomials', pdf: true },
+      { id: 'ch3', num: 3, part: 1, unit: 'Number System', marks: 7, title: 'The World of Numbers', pdf: true },
+      { id: 'ch4', num: 4, part: 1, unit: 'Algebra', marks: 20, title: 'Exploring Algebraic Identities', pdf: true },
+      { id: 'ch5', num: 5, part: 1, unit: 'Geometry', marks: 25, title: "I'm Up and Down, and Round and Round (Circles)", pdf: true },
+      { id: 'ch6', num: 6, part: 1, unit: 'Mensuration', marks: 14, title: 'Measuring Space: Perimeter and Area', pdf: true },
+      { id: 'ch7', num: 7, part: 1, unit: 'Statistics & Probability', marks: 10, title: 'The Mathematics of Maybe: Probability', pdf: true },
+      { id: 'ch8', num: 8, part: 1, unit: 'Algebra', marks: 20, title: 'Predicting What Comes Next: Sequences & Progressions', pdf: true },
+      // Part II (from uploaded iemh2dd.zip)
+      { id: 'ch9', num: 9, part: 2, unit: 'Geometry', marks: 25, title: 'Propositions and their Converses', pdf: true },
+      { id: 'ch10', num: 10, part: 2, unit: 'Statistics & Probability', marks: 10, title: 'How Quantities Combine: Understanding Data', pdf: true },
+      { id: 'ch11', num: 11, part: 2, unit: 'Computational Thinking', marks: 10, title: 'The World of Algorithms', pdf: true },
+      { id: 'ch12', num: 12, part: 2, unit: 'Geometry', marks: 25, title: 'Quadrilaterals (4-gons)', pdf: true },
+      { id: 'ch13', num: 13, part: 2, unit: 'Algebra', marks: 20, title: 'Two Variables, One Line', pdf: true },
+      { id: 'ch14', num: 14, part: 2, unit: 'Mensuration', marks: 14, title: 'Math of Space: Surface Area and Volume', pdf: true }
+    ];
+
+    const STORIES = [
+      {
+        id: 'st-vedanga', icon: '🦚', label: 'Ganita', bg: 'linear-gradient(155deg,#4c1d95,#be185d)',
+        title: 'Vedanga Jyotisha (Ganita Manjari Part I)',
+        body: '“Like the crest on the head of a peacock, like the gem on the head of a snake, so is mathematics too at the head of all knowledge.”',
+        tip: 'Now powered by ALL 14 chapters of Ganita Manjari (Part I + Part II) + your offline Doubt Tutor!'
+      },
+      {
+        id: 'st-exam', icon: '📊', label: '80+20 Marks', bg: 'linear-gradient(155deg,#0e7490,#4f46e5)',
+        title: 'CBSE 2026–27 Exam Blueprint',
+        body: 'Annual Exam = 80 Marks (3 hrs) + 20 Internal (Pen-Paper & Multiple Assessment 10, Portfolio 5, Lab Practical 5).',
+        tip: 'Competency Split: Remembering 54% (43M) • Applying 24% (19M) • Analysing/Evaluating/Creating 22% (18M).'
+      },
+      {
+        id: 'st-shunya', icon: '0️⃣', label: 'Śhūnya', bg: 'linear-gradient(155deg,#047857,#0284c7)',
+        title: 'Ch 3: Bakhśhālī Manuscript & Brahmagupta',
+        body: 'India’s revolution of Śhūnya (0) turned place value into a superpower! Brahmagupta (628 CE) gave the rules for arithmetic with zero and negative numbers (“debts” vs “fortunes”).',
+        tip: 'Remember: Rational p/q requires q ≠ 0 — dividing by zero is undefined!'
+      },
+      {
+        id: 'st-track', icon: '🏃', label: 'Track Math', bg: 'linear-gradient(155deg,#db2777,#f59e0b)',
+        title: 'Ch 6: Why 400m Tracks Have Staggers!',
+        body: 'Each running lane is 1.22 m wider in radius. Adding 1.22 m to radius increases the circular bend circumference by 2π(1.22) ≈ 7.67 m!',
+        tip: 'Surprisingly, the stagger depends ONLY on lane width (1.22 m), NOT on whether it’s a 400 m or 200 m track!'
+      },
+      {
+        id: 'st-ch9', icon: '🔄', label: 'Converse', bg: 'linear-gradient(155deg,#701a75,#ea580c)',
+        title: 'Ch 9 Trap: True ≠ Converse True!',
+        body: '“If it rains, the road is wet” is TRUE. Its converse “If the road is wet, it rained” is FALSE — a water tanker could have spilled!',
+        tip: 'In exams, ONE counterexample is enough to disprove a converse.'
+      },
+      {
+        id: 'st-ch10', icon: '🍋', label: 'Weighted Avg', bg: 'linear-gradient(155deg,#047857,#0284c7)',
+        title: 'Ch 10 Formula Flash: Weighted Mean',
+        body: 'x̄ = (w₁x₁ + w₂x₂ + … + wₙxₙ) / (w₁ + w₂ + … + wₙ). Never just average two group averages when group sizes differ!',
+        tip: 'Rehmat’s 3:2:5 marks (60%, 64%, 73%) → (3×60 + 2×64 + 5×73)/10 = 67.3%.'
+      },
+      {
+        id: 'st-ch11', icon: '⚡', label: 'Āryabhaṭa', bg: 'linear-gradient(155deg,#312e81,#0891b2)',
+        title: 'Ch 11: Āryabhaṭa’s Division Algorithm',
+        body: 'Finding gcd(a, b) by replacing (a, b) with (b, a mod b) skips dozens of repeated subtractions from Euclid’s method!',
+        tip: 'Ask Tanya “gcd(252, 35)” anytime to see both traces step-by-step.'
+      },
+      {
+        id: 'st-ch13', icon: '📈', label: '2 Lines', bg: 'linear-gradient(155deg,#065f46,#4338ca)',
+        title: 'Ch 13 Cheat Sheet: Nature of Solutions',
+        body: '• a₁/a₂ ≠ b₁/b₂ → Intersecting (1 Unique Solution)\n• a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → Parallel (No Solution)\n• a₁/a₂ = b₁/b₂ = c₁/c₂ → Coincident (∞ Solutions)',
+        tip: 'High-yield 3-mark CBSE board favourite!'
+      },
+      {
+        id: 'st-ch14', icon: '🧊', label: '3D Formulas', bg: 'linear-gradient(155deg,#065f46,#4338ca)',
+        title: 'Ch 14: Surface Area & Volume Flash',
+        body: 'Cone: CSA = πrl, Vol = ⅓πr²h\nCylinder: CSA = 2πrh, Vol = πr²h\nSphere: SA = 4πr², Vol = ⁴⁄₃πr³\nHemisphere: TSA = 3πr², Vol = ⅔πr³',
+        tip: 'Remember: Cone volume is always 1/3 of a cylinder with the same r and h!'
+      }
+    ];
+
+    const REELS = [
+      // --- PART I (Now 100% Grounded in Uploaded iemh101.pdf - iemh108.pdf) ---
+      {
+        id: 'r-ch1-coord', chId: 'ch1', part: 1, pdf: true, grad: 5,
+        comp: 'Applying • 24%', unitMarks: 'Coord Geo • 4M',
+        title: 'Sindhu-Sarasvatī Grids to 2D Distance!',
+        hook: 'From ancient Bharatiya city grids to moving from A(3, 4) to D(7, 1) — slide B to see Δx, Δy, Distance & Midpoint live!',
+        labType: 'coord',
+        question: 'In Ch 1 (Think & Reflect), moving from A(3, 4) to D(7, 1) covers Δx = 4 and Δy = 3. What is the straight distance AD?',
+        options: ['7 units', '5 units', '√7 units', '6 units'],
+        answer: 1,
+        explanation: 'AD = √((7−3)² + (1−4)²) = √(4² + (−3)²) = √(16 + 9) = √25 = 5 units!',
+        reflect: 'From Ganita Manjari Ch 1 (iemh101): Every point on the y-axis has x = 0 (like (0, −4.5)), and every point on the x-axis has y = 0!'
+      },
+      {
+        id: 'r-ch2-poly', chId: 'ch2', part: 1, pdf: true, grad: 3,
+        comp: 'Remembering • 54%', unitMarks: 'Algebra • 20M',
+        title: 'Chess Club Linear Growth: ₹200 + ₹50m',
+        hook: 'Example 5: A chess club charges ₹200 joining fee + ₹50 per match! Slide slope (a) and fixed fee (b) to see linear growth & decay.',
+        labType: 'linear',
+        question: 'A chess club charges ₹200 joining fee + ₹50 per match (C = 50m + 200). How much does a player pay for 6 matches?',
+        options: ['₹300', '₹450', '₹500', '₹550'],
+        answer: 2,
+        explanation: 'Substitute m = 6 into the linear polynomial C(m) = 50m + 200 → 50(6) + 200 = 300 + 200 = ₹500.',
+        reflect: 'From Ganita Manjari Ch 2 (Examples 4 & 5): The perimeter of a square of side x is 4x (a linear polynomial with y-intercept 0).'
+      },
+      {
+        id: 'r-ch3-spiral', chId: 'ch3', part: 1, pdf: true, grad: 2,
+        comp: 'Remembering • 54%', unitMarks: 'Number System • 7M',
+        title: 'Śhūnya to Irrationals: Square Root Spiral',
+        hook: 'From Brahmagupta’s zero & negative “debts” to constructing exact irrational lengths √2, √3, √4… with right triangles!',
+        labType: 'spiral',
+        question: 'In Ch 3 (Section 3.5), why can’t √2 be written as a rational number p/q in lowest terms?',
+        options: ['Because 2 is odd', 'Both p and q end up even (contradiction!)', 'Because √2 > 2', 'Because q = 0'],
+        answer: 1,
+        explanation: 'Assuming √2 = p/q in lowest terms gives p² = 2q², so p is even (p = 2k) → 4k² = 2q² → q is also even! That contradicts p/q being in lowest terms.',
+        reflect: 'From Ganita Manjari Ch 3 (Sections 3.2–3.5): Try the same proof-by-contradiction for √3 — why does it FAIL for √4?'
+      },
+      {
+        id: 'r-ch4-tiles', chId: 'ch4', part: 1, pdf: true, grad: 4,
+        comp: 'Applying • 24%', unitMarks: 'Algebra • 20M',
+        title: 'Algebra Tiles & Mental Math: 43² in 3 Secs!',
+        hook: 'Ch 4 Ex. 4: Compute 43² as (40 + 3)² = 1600 + 240 + 9 = 1849! Slide a and b below to SEE the two “ab” rectangles.',
+        labType: 'tiles',
+        question: 'Factorise 36x² + 12x + 1 (Ganita Manjari Ch 4 Example 6) using a² + 2ab + b² = (a + b)²:',
+        options: ['(6x + 1)²', '(36x + 1)²', '(6x − 1)²', '(12x + 1)²'],
+        answer: 0,
+        explanation: '36x² = (6x)², 1 = 1², and 12x = 2(6x)(1). So 36x² + 12x + 1 = (6x + 1)²!',
+        reflect: 'From Ganita Manjari Ch 4 (Example 1): Take ANY 3 consecutive squares (e.g., 1, 4, 9). Smallest + Largest − 2×Middle = (n−1)² + (n+1)² − 2n² = ALWAYS 2!'
+      },
+      {
+        id: 'r-ch5-circle', chId: 'ch5', part: 1, pdf: true, grad: 0,
+        comp: 'Analysing • 22%', unitMarks: 'Geometry • 25M',
+        title: 'Gudahandi Circles & Centre Angle = 2× Edge!',
+        hook: 'Jamuna found the centre of a paper circle by folding two chords in half! Slide the central angle to verify the Arc Angle Theorem.',
+        labType: 'circle',
+        question: 'How many distinct circles can pass through THREE non-collinear points A, B, and C?',
+        options: ['Zero', 'Exactly ONE', 'Exactly TWO', 'Infinitely many'],
+        answer: 1,
+        explanation: 'The perpendicular bisectors of AB and BC meet at a single unique point — the circumcentre — giving exactly ONE unique circle!',
+        reflect: 'From Ganita Manjari Ch 5 (Section 5.3 & 5.8): Through two points A and B, infinitely many circles pass (smallest radius = ½AB), and opposite angles of a cyclic 4-gon sum to 180°.'
+      },
+      {
+        id: 'r-ch6-heron', chId: 'ch6', part: 1, pdf: true, grad: 2,
+        comp: 'Applying • 24%', unitMarks: 'Mensuration • 14M',
+        title: '4×100m Track Stagger & Heron’s Formula',
+        hook: 'Outer track lanes (width 1.22 m) add 2π(1.22) ≈ 7.67 m per lap! And for any triangle, Heron finds area from sides alone:',
+        labType: 'heron',
+        question: 'Find the area of a triangle with sides 5 cm, 12 cm, and 13 cm using Heron’s formula (s = (a+b+c)/2):',
+        options: ['30 cm²', '60 cm²', '26 cm²', '32.5 cm²'],
+        answer: 0,
+        explanation: 's = (5+12+13)/2 = 15. Area = √(15 × 10 × 3 × 2) = √900 = 30 cm²!',
+        reflect: 'From Ganita Manjari Ch 6 (Sections 6.2 & 6.8): A 200 m school track STILL needs the exact same stagger (~7.67 m for a full turn) because stagger depends only on lane width 1.22 m!'
+      },
+      {
+        id: 'r-ch7-prob', chId: 'ch7', part: 1, pdf: true, grad: 5,
+        comp: 'Applying • 24%', unitMarks: 'Stats & Prob • 10M',
+        title: 'The Mathematics of Maybe: PROBABILITY',
+        hook: 'Roll a die 50 times and get eight 4s → experimental P(4) = 8/50 = 16%. Test 10 vs 100 coin tosses live below!',
+        labType: 'prob',
+        question: 'Ch 7 Example 4: A letter is picked at random from the word “PROBABILITY”. What is the probability of picking B?',
+        options: ['1/11', '2/11', '2/10', '1/9'],
+        answer: 1,
+        explanation: '“PROBABILITY” has 11 letters in total, and the letter B appears 2 times. Theoretical P(B) = 2/11.',
+        reflect: 'From Ganita Manjari Ch 7 (Think & Reflect): Even if you rolled a 4 eight times in a row, the next roll STILL has P(4) = 1/6 — dice have no memory!'
+      },
+      {
+        id: 'r-ch8-seq', chId: 'ch8', part: 1, pdf: true, grad: 3,
+        comp: 'Analysing • 22%', unitMarks: 'Algebra • 20M',
+        title: 'Explicit vs Recursive Rules & Tower of Hanoi',
+        hook: 'Explicit rule sₙ = 5n − 2 jumps straight to s₁₀₀ = 498! Recursive rules build step-by-step — just like Tower of Hanoi (2ⁿ − 1).',
+        labType: 'seq',
+        question: 'Ch 8 Example 3: For the recursive sequence u₁ = 1 and uₙ = 2uₙ₋₁ + 3, what is the 4th term u₄?',
+        options: ['13', '25', '29', '31'],
+        answer: 2,
+        explanation: 'u₁ = 1 → u₂ = 2(1)+3 = 5 → u₃ = 2(5)+3 = 13 → u₄ = 2(13)+3 = 29!',
+        reflect: 'From Ganita Manjari Ch 8 (Examples 2 & 3): Explicit formulas let you find the 1000th term instantly (s₁₀₀₀ = 4998) without computing the first 999 terms!'
+      },
+
+      // --- PART II (From Uploaded iemh201.pdf - iemh206.pdf) ---
+      {
+        id: 'r-ch9-converse', chId: 'ch9', part: 2, pdf: true, grad: 0,
+        comp: 'Analysing • 22%', unitMarks: 'Geometry • 25M',
+        title: 'Flip the Statement — Is the Converse True?',
+        hook: 'A proposition “If P, then Q” can be 100% TRUE while its flipped converse “If Q, then P” is FALSE!',
+        labType: 'converse',
+        question: 'Ch 9 Example 2: “If a number is a multiple of 6, then it is a multiple of 3.” Which counterexample disproves its converse?',
+        options: ['12', '9', '18', '6'],
+        answer: 1,
+        explanation: 'Converse: “If a number is a multiple of 3, then it is a multiple of 6.” 9 is a multiple of 3, NOT a multiple of 6 — so the converse is false!',
+        reflect: 'From Ganita Manjari Ch 9 (Example 3): “If n is a perfect square, it has an odd number of factors.” Here BOTH the proposition AND its converse are true!'
+      },
+      {
+        id: 'r-ch10-lemonade', chId: 'ch10', part: 2, pdf: true, grad: 2,
+        comp: 'Applying • 24%', unitMarks: 'Stats & Prob • 10M',
+        title: 'Why You CAN’T Just Average Averages!',
+        hook: 'Mix 500 mL of 10% jaggery lemonade with 200 mL of 20% jaggery lemonade. Is it 15%? NO — the bigger bowl pulls the average!',
+        labType: 'lemonade',
+        question: 'Ch 10 Example 6: Rehmat scored 60% (internals), 64% (project), and 73% (final) in ratio 3 : 2 : 5. What is the annual score?',
+        options: ['65.7%', '67.3%', '68.5%', '70.0%'],
+        answer: 1,
+        explanation: 'Weighted mean = (3×60 + 2×64 + 5×73) / (3+2+5) = (180 + 128 + 365) / 10 = 673 / 10 = 67.3%.',
+        reflect: 'From Ganita Manjari Ch 10 (Examples 4 & 6): Simple average of 60, 64, 73 is 65.7%, which ignores that the final exam carries 50% of the weight!'
+      },
+      {
+        id: 'r-ch10-stacked', chId: 'ch10', part: 2, pdf: true, grad: 5,
+        comp: 'Analysing • 22%', unitMarks: 'Stats & Prob • 10M',
+        title: 'Stacked Bar vs 100% Stacked Bar',
+        hook: 'House electricity jumped from 1000 kWh (2005) to 1600 kWh (2025). Toggle between Raw Totals and 100% Share!',
+        labType: 'stacked',
+        question: 'When comparing Fatima’s and Naveen’s gardens with DIFFERENT total flower counts, which chart best compares seasonal share?',
+        options: ['100% Stacked Bar', 'Single Bar Chart', 'Raw Stacked Bar only', 'Number Line'],
+        answer: 0,
+        explanation: 'A 100% stacked bar chart normalises every bar to 100%, making proportional shares across unequal totals easy to compare.',
+        reflect: 'From Ganita Manjari Ch 10 (Examples 7 & 8): Use raw stacked bars to compare totals + parts; use 100% stacked bars when only proportions matter.'
+      },
+      {
+        id: 'r-ch11-gcd', chId: 'ch11', part: 2, pdf: true, grad: 1,
+        comp: 'Applying • 24%', unitMarks: 'Algorithms • CG-9',
+        title: 'GCD Race: Euclid vs Āryabhaṭa!',
+        hook: 'Why subtract 20 times when division remainder jumps straight there? Race Euclid’s subtraction against Āryabhaṭa’s division!',
+        labType: 'gcd',
+        question: 'Using Āryabhaṭa’s Division Algorithm for gcd(48, 18), what is the very first replacement pair?',
+        options: ['(48, 30)', '(18, 12)', '(30, 18)', '(18, 6)'],
+        answer: 1,
+        explanation: '48 = 2 × 18 + 12, so remainder is 12. Āryabhaṭa’s algorithm replaces (48, 18) with (18, 12), then (12, 6), then (6, 0) → gcd = 6!',
+        reflect: 'From Ganita Manjari Ch 11 (Sections 11.3.3–11.3.4): Both algorithms always find the same GCD, but Āryabhaṭa’s division uses far fewer steps for large numbers.'
+      },
+      {
+        id: 'r-ch12-tiling', chId: 'ch12', part: 2, pdf: true, grad: 3,
+        comp: 'Analysing • 22%', unitMarks: 'Geometry • 25M',
+        title: 'Can ANY Weird 4-Gon Tile a Floor?',
+        hook: 'Squares tile easily. What about a lopsided irregular quadrilateral? Rotate 4 copies around a point — their 4 angles sum to 360°!',
+        labType: 'quad',
+        question: 'If you join the midpoints of the 4 sides of ANY irregular quadrilateral ABCD in order, the new inner 4-gon is ALWAYS a:',
+        options: ['Square', 'Parallelogram', 'Trapezium only', 'Rhombus'],
+        answer: 1,
+        explanation: 'By the Midpoint Theorem applied to diagonal AC, opposite sides of the midpoint 4-gon are both parallel to AC and equal to ½AC → always a parallelogram!',
+        reflect: 'From Ganita Manjari Ch 12 (Sections 12.3–12.4): Also remember the Centroid Theorem — medians of a triangle meet at one point dividing each median in the ratio 2 : 1!'
+      },
+      {
+        id: 'r-ch13-radha', chId: 'ch13', part: 2, pdf: true, grad: 4,
+        comp: 'Applying • 24%', unitMarks: 'Algebra • 20M',
+        title: 'Radha’s Fruit Cart: 60x + 50y = 280',
+        hook: 'Mangoes ₹60/kg, Bananas ₹50/kg, total bill ₹280. Slide x and y to discover why ONE linear equation has infinitely many points on a line!',
+        labType: 'radha',
+        question: 'Which ordered pair (x, y) is an exact whole-number solution to 60x + 50y = 280?',
+        options: ['(2, 3)', '(3, 2)', '(4, 1)', '(1, 4)'],
+        answer: 1,
+        explanation: '60(3) + 50(2) = 180 + 100 = ₹280! Every point (x, y) lying on the line 6x + 5y = 28 is a solution.',
+        reflect: 'From Ganita Manjari Ch 13 (Section 13.1): When c = 0 in ax + by + c = 0, (0, 0) satisfies the equation — so the line MUST pass through the origin!'
+      },
+      {
+        id: 'r-ch13-pairs', chId: 'ch13', part: 2, pdf: true, grad: 0,
+        comp: 'Remembering • 54%', unitMarks: 'Algebra • 20M',
+        title: '1 Solution, 0 Solutions, or ∞ Solutions?',
+        hook: 'Romila bought 2 erasers + 3 sheets for ₹9; Sonali bought 4 erasers + 6 sheets for ₹18. Same line! Test all 3 cases live:',
+        labType: 'pairlines',
+        question: 'Compare x + 2y − 4 = 0 and 2x + 4y − 12 = 0. What kind of lines are they?',
+        options: ['Intersecting (Unique)', 'Parallel (No solution)', 'Coincident (∞ solutions)', 'Perpendicular'],
+        answer: 1,
+        explanation: 'a₁/a₂ = 1/2, b₁/b₂ = 2/4 = 1/2, but c₁/c₂ = −4/−12 = 1/3. Since a₁/a₂ = b₁/b₂ ≠ c₁/c₂, the lines are parallel and inconsistent (no solution)!',
+        reflect: 'From Ganita Manjari Ch 13 (Examples 12 & 13): Solving x + 3y = 6 and 2x − 3y = 12 by elimination gives 3x = 18 → (6, 0).'
+      },
+      {
+        id: 'r-ch14-3d', chId: 'ch14', part: 2, pdf: true, grad: 1,
+        comp: 'Applying • 24%', unitMarks: 'Mensuration • 14M',
+        title: 'Same Volume, Different Surface Area!',
+        hook: 'Cube A (6×6×6 cm) and Cuboid B (9×6×4 cm) both hold 216 cm³ — yet Cuboid B needs MORE paint! Explore 3D solids from Ch 14:',
+        labType: 'solids',
+        question: 'A right triangle with sides 5 cm, 12 cm, 13 cm is rotated 360° about the 12 cm side. What is the volume of the cone formed?',
+        options: ['100π cm³', '240π cm³', '60π cm³', '300π cm³'],
+        answer: 0,
+        explanation: 'Rotating about the 12 cm side gives height h = 12 cm and base radius r = 5 cm. Volume = ⅓πr²h = ⅓ × π × 25 × 12 = 100π cm³ (≈ 314.16 cm³).',
+        reflect: 'From Ganita Manjari Ch 14 (Examples 1, 3 & 4): A hemispherical bowl of r = 3.5 cm holds ⅔πr³ = ⅔ × (22/7) × 3.5³ ≈ 89.8 cm³ of water!'
+      }
+    ];
+
+    // =========================================================================
+    // 2. PERSISTENT STATE
+    // =========================================================================
+    const STORE_KEY = 'ganita_reels_v2';
+    let state = {
+      xp: 0,
+      streak: 1,
+      likedIds: [],
+      savedIds: [],
+      completedIds: [],
+      weakSpotIds: [],
+      seenStories: [],
+      answers: {},
+      activeFilter: 'all',
+      activeTab: 'reels',
+      theme: 'blossom',
+      tutorHintMode: false,
+      tutorHistory: [
+        {
+          role: 'bot',
+          tag: 'Tanya • Offline Tutor Ready',
+          text: 'Hey Hanna! 👋 I’m Tanya, your 1-on-1 Class 9 Maths coach.\n\nGive me any question and I’ll walk you through it ONE step at a time—just like personal coaching—with “Why this step?” explanations!\n\nTry typing:\n• solve 3x + 5 = 20\n• solve x+3y=6 and 2x-3y=12\n• distance (3,4) (7,1)\n• gcd(105, 14) or heron 5 12 13\n• 43^2 or cone r=5 h=12\n• Prove √2 is irrational'
+        }
+      ]
+    };
+
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let examSession = null;
+    let examTimerHandle = null;
+    let tutorContextReel = null;
+
+    // =========================================================================
+    // 3. HELPERS & UI FEEDBACK
+    // =========================================================================
+    const toastEl = document.getElementById('toast');
+    let toastTimeout = null;
+    function showToast(msg, isWarn) {
+      toastEl.textContent = msg;
+      toastEl.style.background = isWarn ? 'rgba(244,63,94,0.95)' : 'rgba(16,185,129,0.95)';
+      toastEl.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toastEl.classList.remove('show'), 2100);
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('xp-val').textContent = state.xp;
+      document.getElementById('streak-val').textContent = state.streak;
+      const badge = document.getElementById('weak-badge');
+      badge.textContent = state.weakSpotIds.length;
+      badge.classList.toggle('show', state.weakSpotIds.length > 0);
+    }
+
+    function getFilteredReels() {
+      if (state.activeFilter === 'all') return REELS;
+      if (state.activeFilter === 'part1') return REELS.filter(r => r.part === 1);
+      if (state.activeFilter === 'part2') return REELS.filter(r => r.part === 2);
+      if (state.activeFilter === 'weak') return REELS.filter(r => state.weakSpotIds.includes(r.id));
+      return REELS.filter(r => r.chId === state.activeFilter);
+    }
+
+    // =========================================================================
+    // 4. TANYA — 1-ON-1 STEP-BY-STEP COACHING ENGINE (100% OFFLINE)
+    // =========================================================================
+    let activeCoaching = null;
+
+    function buildCoachingPlan(rawQ) {
+      const q = rawQ.trim();
+      const ql = q.toLowerCase();
+
+      // A) Pair of Linear Equations: solve ax + by = c and dx + ey = f
+      const pairEq = ql.match(/(-?\d*)\s*x\s*([+-]\s*\d*)\s*y\s*=\s*(-?\d+(?:\.\d+)?)\s*(?:and|,|&)\s*(-?\d*)\s*x\s*([+-]\s*\d*)\s*y\s*=\s*(-?\d+(?:\.\d+)?)/);
+      if (pairEq) {
+        const parseCoef = (str) => {
+          const clean = str.replace(/\s+/g, '');
+          if (clean === '' || clean === '+') return 1;
+          if (clean === '-') return -1;
+          return Number(clean);
+        };
+        const a1 = parseCoef(pairEq[1]), b1 = parseCoef(pairEq[2]), c1 = Number(pairEq[3]);
+        const a2 = parseCoef(pairEq[4]), b2 = parseCoef(pairEq[5]), c2 = Number(pairEq[6]);
+        const det = a1 * b2 - a2 * b1;
+        if (det === 0) {
+          const sameRatio = Math.abs(a1 * c2 - a2 * c1) < 1e-9 && Math.abs(b1 * c2 - b2 * c1) < 1e-9;
+          return {
+            tag: 'Ch 13 • Pair of Lines Coach',
+            steps: [
+              { label: 'Step 1: Read Both Equations', text: `Eq (1): ${a1}x + (${b1})y = ${c1}\nEq (2): ${a2}x + (${b2})y = ${c2}`, why: 'Writing coefficients clearly (a₁, b₁, c₁ and a₂, b₂, c₂) prevents sign mistakes in CBSE exams.' },
+              { label: 'Step 2: Compare Coefficient Ratios', text: `Check a₁b₂ − a₂b₁ = (${a1})(${b2}) − (${a2})(${b1}) = 0, so a₁/a₂ = b₁/b₂!`, why: 'Whenever a₁/a₂ = b₁/b₂, the two lines have the exact same slope — so they NEVER cross at a single point.' },
+              { label: 'Step 3: Check Constants & Conclude', text: sameRatio
+                ? `a₁/a₂ = b₁/b₂ = c₁/c₂ → The two lines are COINCIDENT (literally the same line!).\n✅ Result: Infinitely Many Solutions!`
+                : `a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → The two lines are PARALLEL.\n✅ Result: No Solution (Inconsistent)!`,
+                why: 'Always state both the geometric meaning (parallel/coincident) and the number of solutions for full CBSE marks!' }
+            ]
+          };
+        }
+        const x = (c1 * b2 - c2 * b1) / det;
+        const y = (a1 * c2 - a2 * c1) / det;
+        const fmt = v => Number.isInteger(v) ? v : Number(v.toFixed(3));
+        return {
+          tag: 'Ch 13 • Elimination Method Coach',
+          steps: [
+            { label: 'Step 1: Spot the Two Equations', text: `Eq (1): ${a1}x + (${b1})y = ${c1}\nEq (2): ${a2}x + (${b2})y = ${c2}\nNotice a₁/a₂ ≠ b₁/b₂, so there is 1 unique intersection point!`, why: 'Checking ratios first confirms the system is consistent and won’t waste time on parallel lines.' },
+            { label: 'Step 2: Eliminate y', text: `Multiply Eq (1) by ${b2} and Eq (2) by ${b1}, then subtract to eliminate y:\n(${a1 * b2} − ${a2 * b1})x = ${c1 * b2} − ${c2 * b1}\n${det}x = ${c1 * b2 - c2 * b1}`, why: 'Making the y-coefficients equal lets us cancel y out completely, leaving a simple 1-variable equation!' },
+            { label: 'Step 3: Solve for x', text: `Divide both sides by ${det}:\nx = ${c1 * b2 - c2 * b1} / ${det} = ${fmt(x)}`, why: 'Isolating x gives us the first coordinate of the point where both lines meet.' },
+            { label: 'Step 4: Substitute Back to Find y & Verify', text: `Plug x = ${fmt(x)} into Eq (1):\n${a1}(${fmt(x)}) + (${b1})y = ${c1} → y = ${fmt(y)}\n✅ Final Solution: (x, y) = (${fmt(x)}, ${fmt(y)})`, why: `Quick mental check: plugging (${fmt(x)}, ${fmt(y)}) into Eq (2) also equals ${c2} — guaranteed 100% accuracy!` }
+          ]
+        };
+      }
+
+      // B) Single Linear Equation: solve ax + b = c
+      const linEq = ql.match(/(?:solve\s+)?(-?\d*)\s*([a-z])\s*([+-]\s*\d+(?:\.\d+)?)?\s*=\s*(-?\d+(?:\.\d+)?)/);
+      if (linEq && !ql.includes('and') && !ql.includes('r=')) {
+        const aStr = linEq[1].trim();
+        const a = aStr === '' ? 1 : aStr === '-' ? -1 : Number(aStr);
+        const v = linEq[2];
+        const b = linEq[3] ? Number(linEq[3].replace(/\s+/g, '')) : 0;
+        const c = Number(linEq[4]);
+        if (a !== 0) {
+          const rhs = c - b;
+          const ans = rhs / a;
+          const fmt = n => Number.isInteger(n) ? n : Number(n.toFixed(3));
+          return {
+            tag: 'Ch 2 • Linear Equation Coach',
+            steps: [
+              { label: 'Step 1: Goal — Isolate the Variable', text: `We have: ${a}${v} ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} = ${c}\nOur goal is to get "${v}" all by itself on the left side.`, why: 'Think of an equation like a balanced weighing scale: whatever you do to one side, do the exact same to the other!' },
+              { label: 'Step 2: Move the Constant Term', text: `${b >= 0 ? 'Subtract ' + b : 'Add ' + Math.abs(b)} on both sides:\n${a}${v} = ${c} ${b >= 0 ? '− ' + b : '+ ' + Math.abs(b)} = ${fmt(rhs)}`, why: 'Always clear addition/subtraction BEFORE division — it keeps the arithmetic super clean.' },
+              { label: 'Step 3: Divide by the Coefficient', text: `Divide both sides by ${a}:\n${v} = ${fmt(rhs)} / ${a} = ${fmt(ans)}`, why: `Since ${v} is multiplied by ${a}, dividing by ${a} undoes the multiplication.` },
+              { label: 'Step 4: Quick Verification', text: `Check: ${a}(${fmt(ans)}) ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} = ${c} ✅\nFinal Answer: ${v} = ${fmt(ans)}`, why: 'A 3-second back-check catches 99% of exam sign slips!' }
+            ]
+          };
+        }
+      }
+
+      // C) Live GCD Coach (Ch 11)
+      const gcdMatch = ql.match(/gcd\s*\(?\s*(\d+)[\s,]+(\d+)\s*\)?/);
+      if (gcdMatch) {
+        let a = parseInt(gcdMatch[1], 10), b = parseInt(gcdMatch[2], 10);
+        if (a > 0 && b > 0) {
+          let steps = [{ label: 'Step 1: Set Up Āryabhaṭa’s Division Rule', text: `We want gcd(${a}, ${b}).\nRule: Divide the larger number by the smaller and keep the remainder: gcd(a, b) = gcd(b, a mod b).`, why: 'Āryabhaṭa’s division method jumps straight to the remainder instead of subtracting over and over like Euclid’s subtraction method!' }];
+          let ca = a, cb = b, stepNum = 2;
+          while (cb !== 0 && stepNum <= 8) {
+            const qVal = Math.floor(ca / cb), rVal = ca % cb;
+            steps.push({
+              label: `Step ${stepNum}: Divide ${ca} by ${cb}`,
+              text: `${ca} = ${qVal} × ${cb} + ${rVal}\nRemainder = ${rVal} → New pair: (${cb}, ${rVal})`,
+              why: rVal === 0 ? 'Remainder hit 0! The divisor right before 0 is ALWAYS the exact GCD.' : `Any common divisor of ${ca} and ${cb} must also divide their remainder ${rVal}!`
+            });
+            ca = cb; cb = rVal; stepNum++;
+          }
+          steps.push({ label: `Step ${stepNum}: Final Answer`, text: `Since the remainder reached 0, the last non-zero divisor is ${ca}.\n✅ gcd(${a}, ${b}) = ${ca}!`, why: 'Write out each a = q×b + r line neatly in your CBSE answer sheet for full marks.' });
+          return { tag: 'Ch 11 • Āryabhaṭa GCD Coach', steps };
+        }
+      }
+
+      // D) Live Coordinate Distance & Midpoint Coach (Ch 1)
+      const distMatch = ql.match(/(?:distance|midpoint|slope).*?\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\).*?\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/);
+      if (distMatch) {
+        const [x1, y1, x2, y2] = distMatch.slice(1, 5).map(Number);
+        const dx = x2 - x1, dy = y2 - y1, d2 = dx * dx + dy * dy, d = Math.sqrt(d2);
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        return {
+          tag: 'Ch 1 • Coordinate Coach',
+          steps: [
+            { label: 'Step 1: Label Your Coordinates', text: `Let A = (x₁, y₁) = (${x1}, ${y1}) and B = (x₂, y₂) = (${x2}, ${y2}).`, why: 'Labelling x₁, y₁, x₂, y₂ stops you from accidentally mixing x with y!' },
+            { label: 'Step 2: Find Horizontal & Vertical Steps', text: `Δx = x₂ − x₁ = ${x2} − (${x1}) = ${dx}\nΔy = y₂ − y₁ = ${y2} − (${y1}) = ${dy}`, why: 'Imagine walking along city grid streets from A to B: you walk |Δx| horizontally and |Δy| vertically — forming a right triangle!' },
+            { label: 'Step 3: Apply the Distance Formula', text: `Distance = √(Δx² + Δy²) = √((${dx})² + (${dy})²) = √(${dx*dx} + ${dy*dy}) = √${d2}`, why: 'The Distance Formula is literally the Baudhāyana–Pythagoras theorem on that right triangle!' },
+            { label: 'Step 4: Final Distance & Midpoint', text: `✅ Distance = ${Number.isInteger(d) ? d : d.toFixed(3)} units\n✅ Midpoint = ((${x1}+${x2})/2, (${y1}+${y2})/2) = (${mx}, ${my})`, why: 'Midpoint simply averages the x-values and averages the y-values.' }
+          ]
+        };
+      }
+
+      // E) Live Heron Formula Coach (Ch 6)
+      const herMatch = ql.match(/(?:heron|triangle area)\s+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)/);
+      if (herMatch) {
+        const [a, b, c] = herMatch.slice(1, 4).map(Number);
+        if (a + b <= c || a + c <= b || b + c <= a) {
+          return { tag: 'Ch 6 • Heron Coach', steps: [{ label: 'Triangle Check Failed', text: `Sides (${a}, ${b}, ${c}) cannot form a triangle because the sum of two sides must be strictly greater than the third side!`, why: 'Always test the Triangle Inequality first before using Heron’s formula.' }] };
+        }
+        const s = (a + b + c) / 2, prod = s * (s - a) * (s - b) * (s - c), area = Math.sqrt(prod);
+        return {
+          tag: 'Ch 6 • Heron’s Formula Coach',
+          steps: [
+            { label: 'Step 1: Find the Semi-Perimeter (s)', text: `Add all 3 sides and divide by 2:\ns = (${a} + ${b} + ${c}) / 2 = ${a+b+c} / 2 = ${s}`, why: '“Semi-perimeter” literally means HALF the perimeter — it’s the key ingredient in Heron’s formula.' },
+            { label: 'Step 2: Subtract Each Side from s', text: `s − a = ${s} − ${a} = ${s - a}\ns − b = ${s} − ${b} = ${s - b}\ns − c = ${s} − ${c} = ${s - c}`, why: 'Notice a neat check: (s−a) + (s−b) + (s−c) ALWAYS equals s!' },
+            { label: 'Step 3: Multiply Inside the Square Root', text: `Area = √(s(s−a)(s−b)(s−c))\n= √(${s} × ${s-a} × ${s-b} × ${s-c}) = √${Number.isInteger(prod) ? prod : prod.toFixed(2)}`, why: 'Pro exam tip: Instead of multiplying giant numbers, factor them into pairs so taking the square root is effortless!' },
+            { label: 'Step 4: Take the Square Root', text: `✅ Area = ${Number.isInteger(area) ? area : area.toFixed(2)} sq units!`, why: 'Don’t forget to write “sq units” (or cm²) at the end — CBSE awards ½ mark for correct units!' }
+          ]
+        };
+      }
+
+      // F) Live 3D Cone / Sphere / Hemisphere Coach (Ch 14)
+      const coneMatch = ql.match(/cone.*?r\s*=?\s*(\d+(?:\.\d+)?).*?h\s*=?\s*(\d+(?:\.\d+)?)/);
+      if (coneMatch) {
+        const r = Number(coneMatch[1]), h = Number(coneMatch[2]), l = Math.sqrt(r*r + h*h);
+        const vol = (Math.PI * r * r * h) / 3, csa = Math.PI * r * l;
+        return {
+          tag: 'Ch 14 • Cone 1-on-1 Coach',
+          steps: [
+            { label: 'Step 1: List Given Dimensions', text: `Base radius r = ${r}, vertical height h = ${h}.`, why: 'Always distinguish vertical height (h) from slant height (l) — Volume uses h, while Curved Surface Area uses l!' },
+            { label: 'Step 2: Find Slant Height (l)', text: `l = √(r² + h²) = √(${r}² + ${h}²) = √(${r*r + h*h}) = ${Number.isInteger(l) ? l : l.toFixed(2)}`, why: 'The radius, height, and slant edge form a right triangle inside the cone.' },
+            { label: 'Step 3: Compute Volume & CSA', text: `Volume = ⅓πr²h = ⅓ × π × ${r*r} × ${h} = ${((r*r*h)/3).toFixed(2)}π ≈ ${vol.toFixed(2)} cubic units\nCSA = πrl ≈ ${csa.toFixed(2)} sq units`, why: 'Remember: a cone holds exactly ONE-THIRD the volume of a cylinder with the same r and h!' }
+          ]
+        };
+      }
+      const sphMatch = ql.match(/(sphere|hemisphere).*?r\s*=?\s*(\d+(?:\.\d+)?)/);
+      if (sphMatch) {
+        const isHemi = sphMatch[1] === 'hemisphere', r = Number(sphMatch[2]);
+        const vol = (isHemi ? 2/3 : 4/3) * (22/7) * r * r * r, sa = (isHemi ? 3 : 4) * (22/7) * r * r;
+        return {
+          tag: `Ch 14 • ${isHemi ? 'Hemisphere' : 'Sphere'} Coach`,
+          steps: [
+            { label: 'Step 1: Pick the Right Formula', text: isHemi ? `Hemisphere (r = ${r}):\n• Volume = ⅔πr³\n• CSA = 2πr² | TSA = 3πr²` : `Sphere (r = ${r}):\n• Volume = ⁴⁄₃πr³\n• Surface Area = 4πr²`, why: isHemi ? 'Watch out! A solid hemisphere’s Total Surface Area adds the flat circular top (+πr²), making 3πr²!' : 'A sphere has only one curved surface, so CSA and TSA are both 4πr².' },
+            { label: 'Step 2: Substitute r & π ≈ 22/7', text: `r² = ${(r*r).toFixed(2)}, r³ = ${(r*r*r).toFixed(3)}\nPlug into the formulas and simplify!`, why: 'Using π = 22/7 is super handy when r is a multiple of 7 or 3.5 (like r = 3.5 cm in Ch 14 Example 4!).' },
+            { label: 'Step 3: Final Answers', text: `✅ Volume ≈ ${vol.toFixed(2)} cubic units\n✅ Total Surface Area ≈ ${sa.toFixed(2)} sq units`, why: 'Double-check powers: Area uses r² (sq units) and Volume uses r³ (cubic units).' }
+          ]
+        };
+      }
+
+      // G) Live Mental Square Coach (Ch 4: e.g. 43^2 or 97^2)
+      const sqMatch = ql.match(/^(\d{2,3})\s*\^\s*2$/);
+      if (sqMatch) {
+        const n = parseInt(sqMatch[1], 10);
+        const base = Math.round(n / 10) * 10;
+        const diff = n - base;
+        const sign = diff >= 0 ? '+' : '−';
+        const dAbs = Math.abs(diff);
+        return {
+          tag: 'Ch 4 • Identity Mental-Math Coach',
+          steps: [
+            { label: 'Step 1: Split Near a Clean Round Number', text: `Rewrite ${n}² as (${base} ${sign} ${dAbs})².`, why: 'Squaring multiples of 10 (like 40² = 1600) is instant in your head!' },
+            { label: 'Step 2: Choose the Matching Identity', text: diff >= 0 ? `Use (a + b)² = a² + 2ab + b² with a = ${base}, b = ${dAbs}.` : `Use (a − b)² = a² − 2ab + b² with a = ${base}, b = ${dAbs}.`, why: 'Don’t forget the middle 2ab term — that’s the #1 mistake students make!' },
+            { label: 'Step 3: Expand Each Piece', text: `a² = ${base*base}\n2ab = 2 × ${base} × ${dAbs} = ${2*base*dAbs}\nb² = ${dAbs*dAbs}`, why: 'Breaking it into 3 tiny pieces turns a tricky multiplication into easy addition.' },
+            { label: 'Step 4: Combine for the Final Answer', text: `${base*base} ${sign} ${2*base*dAbs} + ${dAbs*dAbs} = ${n*n}\n✅ ${n}² = ${n*n}!`, why: 'Just like Ganita Manjari Ch 4 Example 4 (43² = 1849)!' }
+          ]
+        };
+      }
+
+      // H) Live AP Coach (Ch 8)
+      const apMatch = ql.match(/ap.*?a\s*=?\s*(-?\d+(?:\.\d+)?).*?d\s*=?\s*(-?\d+(?:\.\d+)?).*?n\s*=?\s*(\d+)/);
+      if (apMatch) {
+        const a = Number(apMatch[1]), d = Number(apMatch[2]), n = parseInt(apMatch[3], 10);
+        const an = a + (n - 1) * d, sn = (n / 2) * (2 * a + (n - 1) * d);
+        return {
+          tag: 'Ch 8 • AP 1-on-1 Coach',
+          steps: [
+            { label: 'Step 1: Identify a, d, and n', text: `First term a = ${a}, common difference d = ${d}, term number n = ${n}.`, why: 'In an AP, you take (n − 1) jumps of size d starting from the 1st term a.' },
+            { label: 'Step 2: Apply the nth Term Formula', text: `aₙ = a + (n − 1)d\na_${n} = ${a} + (${n} − 1) × (${d}) = ${a} + ${(n-1)*d}`, why: 'Notice it’s (n − 1) jumps, NOT n jumps — because the 1st term already starts at a!' },
+            { label: 'Step 3: Final Term & Sum', text: `✅ ${n}th term a_${n} = ${an}\n✅ Sum of first ${n} terms S_${n} = ${sn}`, why: 'Using the explicit formula lets you jump straight to any term without listing the ones before it.' }
+          ]
+        };
+      }
+
+      // I) Complete 14-Chapter Coached Concept Walkthroughs
+      const COACH_KB = [
+        {
+          keys: ['irrational', '√2', 'root 2', 'root 3', 'shunya', 'zero', 'density', 'rational'],
+          tag: 'Ch 3 • Proof-by-Contradiction Coach',
+          steps: [
+            { label: 'Step 1: Assume the Opposite', text: 'Suppose √2 IS rational. Then we can write √2 = p / q where p and q are integers with NO common factor (lowest terms) and q ≠ 0.', why: 'In a proof by contradiction, we assume the opposite and show it leads to something impossible!' },
+            { label: 'Step 2: Square Both Sides', text: 'Squaring gives: 2 = p² / q² → p² = 2q².\nThat means p² is even, which forces p itself to be EVEN! So write p = 2k.', why: 'The square of an odd number is always odd, so if p² is even, p MUST be even.' },
+            { label: 'Step 3: Spot the Contradiction!', text: 'Plug p = 2k back in: (2k)² = 2q² → 4k² = 2q² → q² = 2k².\nNow q² is even, so q is ALSO even!', why: 'WAIT A SECOND! Both p and q turned out even — meaning they share a common factor of 2!' },
+            { label: 'Step 4: Conclusion', text: 'This contradicts Step 1 (that p/q was in lowest terms with no common factor).\n✅ Therefore, √2 CANNOT be rational — it is IRRATIONAL!', why: 'This exact 4-step proof is a classic 3-mark CBSE board question!' }
+          ]
+        },
+        {
+          keys: ['weighted', 'average', 'lemonade', 'jaggery', 'rehmat', 'stacked', '100%'],
+          tag: 'Ch 10 • Weighted Average Coach',
+          steps: [
+            { label: 'Step 1: Spot Why Simple Average Fails', text: 'Suppose you mix 500 mL of 10% jaggery lemonade with 200 mL of 20% jaggery lemonade. Because 500 mL is much bigger than 200 mL, it pulls the final concentration closer to 10%!', why: 'Simple average (10+20)/2 = 15% only works when BOTH quantities are equal.' },
+            { label: 'Step 2: Multiply Each Value by Its Weight', text: 'Numerator = w₁x₁ + w₂x₂ = (500 × 10) + (200 × 20) = 5000 + 4000 = 9000.', why: 'Multiplying by weight gives the actual total amount of jaggery contributed by each container.' },
+            { label: 'Step 3: Divide by Total Weight', text: 'Total weight = w₁ + w₂ = 500 + 200 = 700 mL.\nWeighted Mean = 9000 / 700 = 12.86% ✅', why: 'Always divide by the SUM OF WEIGHTS (700), never by the count of groups (2)!' }
+          ]
+        },
+        {
+          keys: ['converse', 'proposition', 'counterexample', 'rain', 'tanker', 'baudhayana'],
+          tag: 'Ch 9 • Propositions & Converses Coach',
+          steps: [
+            { label: 'Step 1: Identify P and Q', text: 'Every “If P, then Q” statement has a condition (P) and a result (Q).\nExample: P = “it rains”, Q = “the road is wet”.', why: 'Separating P and Q makes flipping them completely mechanical and error-free.' },
+            { label: 'Step 2: Flip Them to Form the Converse', text: 'Converse is “If Q, then P”: “If the road is wet, then it has rained.”', why: 'Converse simply swaps the IF-part and the THEN-part.' },
+            { label: 'Step 3: Test with a Counterexample!', text: 'Can the road be wet WITHOUT rain? YES — a water tanker could have spilled!\n✅ One valid counterexample is enough to prove a converse FALSE.', why: 'In Ch 9, some converses ARE true (like Baudhāyana–Pythagoras and perfect squares having odd factors), while others are false!' }
+          ]
+        },
+        {
+          keys: ['parallel', 'coincident', 'intersect', 'consistent', 'radha', 'elimination', 'substitution', 'two variables'],
+          tag: 'Ch 13 • Pair of Lines Coach',
+          steps: [
+            { label: 'Step 1: Write Both in Standard Form', text: 'Rewrite both equations as:\na₁x + b₁y + c₁ = 0\na₂x + b₂y + c₂ = 0', why: 'Make sure ALL terms (including c) are on the same side before comparing signs!' },
+            { label: 'Step 2: Compute the 3 Ratios', text: 'Calculate a₁/a₂, b₁/b₂, and c₁/c₂ in simplest fraction form.', why: 'These 3 ratios immediately tell you the slopes and y-intercepts without even drawing a graph.' },
+            { label: 'Step 3: Match to the 3 Cases', text: '• a₁/a₂ ≠ b₁/b₂ → Intersecting (1 Unique Solution)\n• a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → Parallel (No Solution)\n• a₁/a₂ = b₁/b₂ = c₁/c₂ → Coincident (∞ Solutions)\n\nTip: Type “solve x+3y=6 and 2x-3y=12” to walk through an actual equation pair!', why: 'This table alone unlocks 3–4 marks in almost every Class 9 & 10 exam!' }
+          ]
+        },
+        {
+          keys: ['tile', 'tiling', 'quadrilateral', '4-gon', 'midpoint theorem', 'centroid', 'parallelogram'],
+          tag: 'Ch 12 • Quadrilaterals Coach',
+          steps: [
+            { label: 'Step 1: Angle Sum of Any 4-Gon', text: 'Split any quadrilateral into 2 triangles with one diagonal → Interior angles always sum to 2 × 180° = 360°!', why: 'Because ∠A + ∠B + ∠C + ∠D = 360°, 4 rotated copies of ANY quadrilateral fit around a point with zero gaps!' },
+            { label: 'Step 2: Midpoint Theorem', text: 'In any triangle, joining the midpoints of 2 sides creates a segment that is:\n1) Parallel to the 3rd side, AND\n2) Exactly HALF its length.', why: 'This immediately proves that joining the 4 midpoints of ANY irregular 4-gon ALWAYS forms a parallelogram!' },
+            { label: 'Step 3: Centroid 2:1 Rule', text: 'The 3 medians of a triangle meet at one point (the Centroid), dividing each median in the ratio 2 : 1 (longer part toward the vertex).', why: 'Great exam check: if a median is 9 cm long, the centroid splits it into 6 cm and 3 cm!' }
+          ]
+        },
+        {
+          keys: ['circle', 'chord', 'cyclic', 'subtended', 'semicircle', 'centre', 'jamuna'],
+          tag: 'Ch 5 • Circles Coach',
+          steps: [
+            { label: 'Step 1: Chords & Centre', text: 'A perpendicular drawn from the centre to any chord BISECTS the chord (and conversely, perpendicular bisectors of two chords meet at the exact centre — Jamuna’s paper-folding trick!).', why: 'This also proves why exactly ONE unique circle passes through 3 non-collinear points.' },
+            { label: 'Step 2: Centre Angle = 2 × Edge Angle', text: 'The angle subtended by an arc at the centre is ALWAYS DOUBLE the angle it subtends at any point on the remaining circle.', why: 'Plug in 180° (a diameter/semicircle): half of 180° = 90°! That’s why the angle in a semicircle is ALWAYS a right angle!' },
+            { label: 'Step 3: Cyclic Quadrilaterals', text: 'When all 4 vertices lie on a circle, opposite angles are supplementary: ∠A + ∠C = 180° and ∠B + ∠D = 180°.', why: 'Exam shortcut: If ∠A = 75°, then ∠C is immediately 180° − 75° = 105°!' }
+          ]
+        },
+        {
+          keys: ['stagger', 'track', 'heron', 'brahmagupta', 'sector', 'arc', 'perimeter', 'area'],
+          tag: 'Ch 6 • Perimeter & Area Coach',
+          steps: [
+            { label: 'Step 1: Track Stagger Secret', text: 'Each lane adds w = 1.22 m to the radius of the curved bends. So the outer lane’s extra circumference is:\n2π(R + 1.22) − 2πR = 2π(1.22) ≈ 7.67 m!', why: 'Notice R cancels out completely — that’s why a 200 m track and a 400 m track need the EXACT same stagger for a full loop!' },
+            { label: 'Step 2: Arc & Sector Fractions', text: 'For central angle θ:\n• Arc length = (θ / 360°) × 2πr\n• Sector area = (θ / 360°) × πr²', why: 'Think of a sector as a pizza slice — θ/360° is simply the fraction of the whole pizza!' },
+            { label: 'Step 3: Heron & Brahmagupta', text: 'Heron: √(s(s−a)(s−b)(s−c)). Brahmagupta’s cyclic 4-gon formula is √((s−a)(s−b)(s−c)(s−d)) — set d = 0 and it becomes Heron!\nTip: Type “heron 5 12 13” for a live walkthrough!', why: 'Great example of “special case vs generalisation” highlighted in the 2026–27 CBSE syllabus!' }
+          ]
+        },
+        {
+          keys: ['probability', 'coin', 'dice', 'die', 'sample space', 'empirical', 'theoretical'],
+          tag: 'Ch 7 • Probability Coach',
+          steps: [
+            { label: 'Step 1: Write the Sample Space', text: 'List EVERY possible outcome first (e.g., rolling a die → {1, 2, 3, 4, 5, 6}, total = 6; word “PROBABILITY” → 11 letters).', why: 'Counting the total outcomes accurately gives you the exact denominator.' },
+            { label: 'Step 2: Count Favourable Outcomes', text: 'Count only the outcomes that match your event (e.g., letter B in PROBABILITY appears 2 times → P(B) = 2/11).', why: 'Probability is ALWAYS between 0 (impossible) and 1 (certain) — if you ever get > 1, re-check!' },
+            { label: 'Step 3: Empirical vs Theoretical', text: 'Empirical P = (observed count) / (total trials). As trials grow (10 → 100 → 1000), Empirical P approaches Theoretical P — and remember, dice have no memory!', why: 'Even after eight 4s in a row, the next roll still has P(4) = 1/6.' }
+          ]
+        },
+        {
+          keys: ['identity', 'identities', 'factorise', 'factorisation', 'algebra tiles'],
+          tag: 'Ch 4 • Algebraic Identities Coach',
+          steps: [
+            { label: 'Step 1: Spot the Pattern', text: 'Look at the first and last terms: are they perfect squares (a² and b²)?\nExample (Ch 4 Ex. 6): 36x² + 12x + 1 → (6x)² and (1)²!', why: 'Recognising squares immediately tells you which identity to try.' },
+            { label: 'Step 2: Check the Middle Term (2ab)', text: 'Compute 2 × (6x) × (1) = 12x. It matches the middle term exactly!', why: 'If the middle term matches +2ab, it’s (a+b)²; if −2ab, it’s (a−b)².' },
+            { label: 'Step 3: Write the Factored Form', text: '✅ 36x² + 12x + 1 = (6x + 1)²!\nTip: Type “43^2” to see me coach a mental-math square step-by-step!', why: 'Always multiply back mentally to verify your factors.' }
+          ]
+        },
+        {
+          keys: ['sequence', 'ap', 'gp', 'recursive', 'explicit', 'hanoi', 'progression'],
+          tag: 'Ch 8 • Sequences Coach',
+          steps: [
+            { label: 'Step 1: Test Differences vs Ratios', text: 'Subtract consecutive terms: if the difference d is constant, it’s an AP (aₙ = a + (n−1)d).\nDivide consecutive terms: if the ratio r is constant, it’s a GP (aₙ = a·rⁿ⁻¹).', why: 'This 2-second test classifies almost every sequence in Class 9!' },
+            { label: 'Step 2: Explicit vs Recursive', text: '• Explicit (sₙ = 5n − 2) jumps straight to s₁₀₀ = 498.\n• Recursive (uₙ = 2uₙ₋₁ + 3) builds step-by-step from the previous term.', why: 'Explicit formulas save huge time when asked for the 100th or 1000th term!' },
+            { label: 'Step 3: Try a Live Calculation', text: 'Type “ap a=5 d=3 n=10” and I’ll walk you through it step-by-step!', why: 'Practising with your own numbers locks the formula into memory.' }
+          ]
+        }
+      ];
+
+      for (const entry of COACH_KB) {
+        if (entry.keys.some(k => ql.includes(k))) {
+          return { tag: entry.tag, steps: entry.steps };
+        }
+      }
+
+      if (tutorContextReel) {
+        return {
+          tag: `Coach • ${tutorContextReel.title}`,
+          steps: [
+            { label: 'Step 1: Understand the Core Idea', text: tutorContextReel.hook, why: 'Start with the big picture before touching any numbers!' },
+            { label: 'Step 2: Apply the CBSE Method', text: tutorContextReel.explanation, why: 'This is the exact reasoning expected in a CBSE Class 9 exam.' },
+            { label: 'Step 3: Think & Reflect Deeper', text: tutorContextReel.reflect, why: 'Connecting concepts across examples makes exam twist questions easy!' }
+          ]
+        };
+      }
+
+      return {
+        tag: 'Tanya • 1-on-1 Maths Coach',
+        steps: [{
+          label: 'Ready to Coach You Step-by-Step!',
+          text: 'Give me any Class 9 problem or concept and I’ll guide you one step at a time! Try typing:\n• solve 3x + 5 = 20\n• solve x+3y=6 and 2x-3y=12\n• distance (3,4) (7,1)\n• gcd(105, 14)\n• heron 5 12 13\n• 43^2 or cone r=5 h=12\n• Prove √2 is irrational',
+          why: 'You can tap “Got it! Next Step →” or “Why this step? 💡” after every single step!'
+        }]
+      };
+    }
+
+    function renderTutor() {
+      const box = document.getElementById('tutor-msgs');
+      let html = state.tutorHistory.map(m => `
+        <div class="msg ${m.role}">
+          ${m.tag ? `<div class="msg-tag">${m.tag}</div><br>` : ''}${m.text}
+          ${m.whyShown ? `<div class="coach-why">💡 <b>Why this step?</b> ${m.whyShown}</div>` : ''}
+        </div>
+      `).join('');
+
+      if (activeCoaching && !state.tutorHintMode) {
+        const step = activeCoaching.steps[activeCoaching.curr];
+        const hasNext = activeCoaching.curr < activeCoaching.steps.length - 1;
+        html += `
+          <div class="coach-actions" style="align-self:flex-start;">
+            ${hasNext ? `<button class="coach-btn primary" id="coach-next-btn">Got it! Next Step (${activeCoaching.curr + 2}/${activeCoaching.steps.length}) →</button>` : `<button class="coach-btn primary" id="coach-done-btn">🌟 Awesome! Got it</button>`}
+            ${step && step.why && !activeCoaching.whyUsed ? `<button class="coach-btn" id="coach-why-btn">Why this step? 💡</button>` : ''}
+            ${hasNext ? `<button class="coach-btn" id="coach-all-btn">Show All Steps</button>` : ''}
+          </div>
+        `;
+      }
+
+      box.innerHTML = html;
+      box.scrollTop = box.scrollHeight;
+
+      const nextBtn = document.getElementById('coach-next-btn');
+      if (nextBtn) nextBtn.addEventListener('click', advanceCoachingStep);
+      const whyBtn = document.getElementById('coach-why-btn');
+      if (whyBtn) whyBtn.addEventListener('click', showCoachingWhy);
+      const allBtn = document.getElementById('coach-all-btn');
+      if (allBtn) allBtn.addEventListener('click', showAllCoachingSteps);
+      const doneBtn = document.getElementById('coach-done-btn');
+      if (doneBtn) doneBtn.addEventListener('click', () => {
+        activeCoaching = null;
+        state.xp += 10;
+        state.tutorHistory.push({ role: 'bot', tag: 'Coach Tanya 🌟', text: 'Great job working through that step by step, Hanna! +10 XP earned. Send me your next doubt whenever you’re ready!' });
+        saveState(); updateHeaderStats(); renderTutor();
+      });
+
+      const modeBtn = document.getElementById('tutor-mode-btn');
+      modeBtn.textContent = state.tutorHintMode ? 'Fast: All Steps' : 'Coach: 1-on-1';
+      modeBtn.classList.toggle('active', !state.tutorHintMode);
+
+      const suggestions = tutorContextReel
+        ? [`Coach me on ${tutorContextReel.title.slice(0, 22)}`, 'solve x+3y=6 and 2x-3y=12', 'solve 3x + 5 = 20', 'Prove √2 is irrational', '43^2']
+        : ['solve 3x + 5 = 20', 'solve x+3y=6 and 2x-3y=12', 'Prove √2 is irrational', 'distance (3,4) (7,1)', 'gcd(105, 14)', 'heron 5 12 13', '43^2', 'cone r=5 h=12'];
+
+      const chipsEl = document.getElementById('tutor-chips');
+      chipsEl.innerHTML = suggestions.map(s => `<button class="chip" data-tchip="${s}">${s}</button>`).join('');
+      chipsEl.querySelectorAll('.chip').forEach(c => {
+        c.addEventListener('click', () => sendTutorMsg(c.dataset.tchip));
+      });
+    }
+
+    function advanceCoachingStep() {
+      if (!activeCoaching) return;
+      activeCoaching.curr++;
+      activeCoaching.whyUsed = false;
+      const st = activeCoaching.steps[activeCoaching.curr];
+      state.tutorHistory.push({
+        role: 'bot',
+        tag: `${activeCoaching.tag} • ${st.label}`,
+        text: st.text
+      });
+      saveState(); renderTutor();
+    }
+
+    function showCoachingWhy() {
+      if (!activeCoaching) return;
+      const st = activeCoaching.steps[activeCoaching.curr];
+      activeCoaching.whyUsed = true;
+      const last = state.tutorHistory[state.tutorHistory.length - 1];
+      if (last && last.role === 'bot') last.whyShown = st.why;
+      saveState(); renderTutor();
+    }
+
+    function showAllCoachingSteps() {
+      if (!activeCoaching) return;
+      for (let i = activeCoaching.curr + 1; i < activeCoaching.steps.length; i++) {
+        const st = activeCoaching.steps[i];
+        state.tutorHistory.push({ role: 'bot', tag: `${activeCoaching.tag} • ${st.label}`, text: st.text });
+      }
+      activeCoaching = null;
+      saveState(); renderTutor();
+    }
+
+    function sendTutorMsg(text) {
+      const trimmed = (text || '').trim();
+      if (!trimmed) return;
+      state.tutorHistory.push({ role: 'user', text: trimmed });
+      const plan = buildCoachingPlan(trimmed);
+
+      if (state.tutorHintMode || plan.steps.length === 1) {
+        activeCoaching = null;
+        const fullTxt = plan.steps.map(st => `${st.label}\n${st.text}`).join('\n\n');
+        state.tutorHistory.push({ role: 'bot', tag: plan.tag, text: fullTxt });
+      } else {
+        activeCoaching = { tag: plan.tag, steps: plan.steps, curr: 0, whyUsed: false };
+        const st0 = plan.steps[0];
+        state.tutorHistory.push({
+          role: 'bot',
+          tag: `${plan.tag} • ${st0.label} (1/${plan.steps.length})`,
+          text: st0.text
+        });
+      }
+
+      if (state.tutorHistory.length > 50) state.tutorHistory = state.tutorHistory.slice(-50);
+      state.xp += 5;
+      saveState(); updateHeaderStats(); renderTutor();
+    }
+
+    function openTutorForReel(reel) {
+      tutorContextReel = reel;
+      activeCoaching = null;
+      const ch = CHAPTERS.find(c => c.id === reel.chId);
+      state.tutorHistory.push({
+        role: 'bot',
+        tag: `Ch ${ch.num} • 1-on-1 Coaching`,
+        text: `Let’s tackle “${reel.title}” together, Hanna! Tell me where you’re stuck, or tap “Coach me on ${reel.title.slice(0, 22)}” below and I’ll walk you through it one step at a time.`
+      });
+      saveState();
+      switchTab('tutor');
+    }
+
+    // =========================================================================
+    // 5. STORIES BAR & VIEWER
+    // =========================================================================
+    function renderStories() {
+      const strip = document.getElementById('stories-strip');
+      strip.innerHTML = STORIES.map((s, idx) => `
+        <button class="story-btn" data-story-idx="${idx}">
+          <div class="story-ring ${state.seenStories.includes(s.id) ? 'seen' : ''}">
+            <div class="story-inner">${s.icon}</div>
+          </div>
+          <span class="story-label">${s.label}</span>
+        </button>
+      `).join('');
+      strip.querySelectorAll('.story-btn').forEach(btn => {
+        btn.addEventListener('click', () => openStory(Number(btn.dataset.storyIdx)));
+      });
+    }
+
+    function openStory(idx) {
+      const s = STORIES[idx];
+      if (!s) { closeStory(); return; }
+      if (!state.seenStories.includes(s.id)) {
+        state.seenStories.push(s.id);
+        state.xp += 5;
+        saveState(); updateHeaderStats(); renderStories();
+      }
+      const modal = document.getElementById('story-modal');
+      modal.style.background = s.bg;
+      modal.innerHTML = `
+        <div class="story-bars">
+          ${STORIES.map((_, i) => `<div class="story-bar-seg ${i < idx ? 'done' : i === idx ? 'curr' : ''}"></div>`).join('')}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="badge">${s.icon} ${s.label} • Story ${idx + 1}/${STORIES.length}</span>
+          <button class="mini-btn" id="close-story-btn">✕</button>
+        </div>
+        <h3 style="margin:0 0 10px;font-size:20px;font-weight:900;line-height:1.2;">${s.title}</h3>
+        <p style="margin:0 0 12px;font-size:14px;line-height:1.5;white-space:pre-line;color:#111827;">${s.body}</p>
+        <div style="background:rgba(255,255,255,0.82);border:1px solid rgba(219,39,119,0.22);border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:700;color:#9d174d;">
+          💡 ${s.tip}
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;gap:8px;">
+          <button class="mini-btn" id="prev-story-btn" ${idx === 0 ? 'disabled style="opacity:0.4"' : ''}>← Prev</button>
+          <button class="mini-btn active" id="next-story-btn">${idx === STORIES.length - 1 ? 'Done ✓' : 'Next Story →'}</button>
+        </div>
+      `;
+      document.getElementById('story-overlay').classList.add('open');
+      document.getElementById('close-story-btn').addEventListener('click', closeStory);
+      document.getElementById('prev-story-btn').addEventListener('click', () => openStory(idx - 1));
+      document.getElementById('next-story-btn').addEventListener('click', () => idx === STORIES.length - 1 ? closeStory() : openStory(idx + 1));
+    }
+    function closeStory() { document.getElementById('story-overlay').classList.remove('open'); }
+
+    // =========================================================================
+    // 6. FILTER BAR
+    // =========================================================================
+    function renderFilters() {
+      const bar = document.getElementById('filter-bar');
+      const items = [
+        { id: 'all', label: `All Reels (${REELS.length})` },
+        { id: 'part1', label: '📘 Part I PDFs (8)' },
+        { id: 'part2', label: '📗 Part II PDFs (8)' }
+      ];
+      if (state.weakSpotIds.length > 0) {
+        items.push({ id: 'weak', label: `🚩 Weak Spots (${state.weakSpotIds.length})` });
+      }
+      CHAPTERS.forEach(c => items.push({ id: c.id, label: `Ch ${c.num}` }));
+      bar.innerHTML = items.map(it => `
+        <button class="chip ${state.activeFilter === it.id ? 'active' : ''}" data-filter="${it.id}">${it.label}</button>
+      `).join('');
+      bar.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFilter = btn.dataset.filter;
+          saveState(); renderFilters(); renderReels();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. INTERACTIVE MICRO-LABS FOR ALL 16 REELS
+    // =========================================================================
+    function buildLabHTML(r) {
+      switch (r.labType) {
+        case 'converse':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>🔄 Interactive Converse Flipper</span><span id="conv-idx-${r.id}">1 / 4</span></div>
+              <div id="conv-body-${r.id}" style="font-size:12.5px;line-height:1.4;"></div>
+              <div class="lab-controls">
+                <button class="mini-btn active" id="conv-flip-${r.id}">Flip P ↔ Q</button>
+                <button class="mini-btn" id="conv-next-${r.id}">Next Example →</button>
+              </div>
+            </div>`;
+        case 'lemonade':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>🍋 Lemonade Jaggery Mixer (Ch 10 Ex. 4)</span><span>Weighted Mean</span></div>
+              <div class="slider-row"><span>Bowl (10%): <b id="lem-v1">500</b> mL</span><input type="range" id="lem-s1" min="100" max="1000" step="50" value="500"></div>
+              <div class="slider-row"><span>Glass (20%): <b id="lem-v2">200</b> mL</span><input type="range" id="lem-s2" min="100" max="1000" step="50" value="200"></div>
+              <div class="lab-readout" id="lem-out">Concentration: 12.86%</div>
+            </div>`;
+        case 'stacked':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>⚡ House Electricity: 2005 vs 2025 (Ex. 7)</span><button class="mini-btn active" id="stk-toggle">Mode: Raw kWh</button></div>
+              <div id="stk-bars" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;font-weight:700;">
+                <span style="color:#0369a1;">■ Lighting</span><span style="color:#be185d;">■ Cooling</span>
+                <span style="color:#b45309;">■ Kitchen</span><span style="color:#047857;">■ Other</span>
+              </div>
+            </div>`;
+        case 'gcd':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>⚡ GCD Algorithm Race</span><span>Euclid vs Āryabhaṭa</span></div>
+              <div class="lab-controls" style="margin-top:2px;">
+                <button class="mini-btn active gcd-preset" data-a="48" data-b="18">(48, 18)</button>
+                <button class="mini-btn gcd-preset" data-a="105" data-b="14">(105, 14)</button>
+                <button class="mini-btn gcd-preset" data-a="252" data-b="35">(252, 35)</button>
+              </div>
+              <div class="lab-readout" id="gcd-out"></div>
+            </div>`;
+        case 'quad':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>🧩 4-Gon Plane Tiling Proof</span><span>∠A+∠B+∠C+∠D = 360°</span></div>
+              <svg class="viz" viewBox="0 0 280 94" id="quad-svg"></svg>
+              <div class="slider-row" style="margin-top:5px;"><span>Skew Vertex: <b id="quad-val">25</b>°</span><input type="range" id="quad-s" min="10" max="50" value="25"></div>
+            </div>`;
+        case 'radha':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>🥭 Radha’s Fruit Cart (60x + 50y = 280)</span><span>₹60/kg &amp; ₹50/kg</span></div>
+              <div class="slider-row"><span>Mangoes (x): <b id="rad-x-v">3</b> kg</span><input type="range" id="rad-x" min="0" max="5" step="0.5" value="3"></div>
+              <div class="slider-row"><span>Bananas (y): <b id="rad-y-v">2</b> kg</span><input type="range" id="rad-y" min="0" max="6" step="0.5" value="2"></div>
+              <div class="lab-readout" id="rad-out">Total = ₹280 ✅ Exact Solution!</div>
+            </div>`;
+        case 'pairlines':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>📐 Pair of Lines Lab (Ex. 11–13)</span><span>Tap to Compare</span></div>
+              <div class="lab-controls" style="margin-top:2px;">
+                <button class="mini-btn active pair-btn" data-case="unique">Intersecting</button>
+                <button class="mini-btn pair-btn" data-case="parallel">Parallel</button>
+                <button class="mini-btn pair-btn" data-case="coincident">Coincident</button>
+              </div>
+              <svg class="viz" viewBox="0 0 260 88" id="pair-svg" style="margin-top:6px;"></svg>
+              <div class="lab-readout" id="pair-out"></div>
+            </div>`;
+        case 'solids':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>🧊 Ch 14 3D Explorer</span><span>Tap Solid</span></div>
+              <div class="lab-controls" style="margin-top:2px;">
+                <button class="mini-btn active sol-btn" data-sol="cube">Cube 6³</button>
+                <button class="mini-btn sol-btn" data-sol="cuboid">Cuboid 9×6×4</button>
+                <button class="mini-btn sol-btn" data-sol="cone">Cone r5,h12</button>
+                <button class="mini-btn sol-btn" data-sol="hemi">Bowl r3.5</button>
+              </div>
+              <div class="lab-readout" id="sol-out"></div>
+            </div>`;
+        case 'coord':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>📍 Distance From A(3, 4) to D(x, y)</span><span>Ch 1 Grid</span></div>
+              <div class="slider-row"><span>D x-coord: <b id="cx-v">7</b></span><input type="range" id="cx-s" min="-4" max="10" value="7"></div>
+              <div class="slider-row"><span>D y-coord: <b id="cy-v">1</b></span><input type="range" id="cy-s" min="-4" max="10" value="1"></div>
+              <div class="lab-readout" id="coord-out"></div>
+            </div>`;
+        case 'linear':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>♟️ Chess Club: Cost = a·m + b</span><span>Live Graph</span></div>
+              <svg class="viz" viewBox="0 0 260 84" id="lin-svg"></svg>
+              <div class="slider-row" style="margin-top:5px;"><span>Per Match (a): ₹<b id="lin-av">50</b></span><input type="range" id="lin-a" min="-50" max="100" step="10" value="50"></div>
+              <div class="slider-row"><span>Join Fee (b): ₹<b id="lin-bv">200</b></span><input type="range" id="lin-b" min="0" max="400" step="50" value="200"></div>
+            </div>`;
+        case 'spiral':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>🌀 Square Root Spiral (Ch 3.5)</span><span>Hypotenuse = √n</span></div>
+              <svg class="viz" viewBox="0 0 260 96" id="spi-svg"></svg>
+              <div class="slider-row" style="margin-top:5px;"><span>Steps (n): <b id="spi-v">5</b></span><input type="range" id="spi-s" min="2" max="12" value="5"></div>
+            </div>`;
+        case 'tiles':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>🧱 Visual Proof of (a + b)² (Ch 4)</span><span>Algebra Tiles</span></div>
+              <svg class="viz" viewBox="0 0 260 92" id="tile-svg"></svg>
+              <div class="slider-row" style="margin-top:5px;"><span>a=<b id="ta-v">40</b></span><input type="range" id="ta-s" min="10" max="50" step="10" value="40"><span>b=<b id="tb-v">3</b></span><input type="range" id="tb-s" min="1" max="9" value="3"></div>
+              <div class="lab-readout" id="tile-out"></div>
+            </div>`;
+        case 'circle':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>⭕ Circle Angle Theorem (Ch 5.7)</span><span>Centre = 2 × Edge</span></div>
+              <svg class="viz" viewBox="0 0 260 96" id="cir-svg"></svg>
+              <div class="slider-row" style="margin-top:4px;"><span>Centre ∠: <b id="cir-v">120</b>°</span><input type="range" id="cir-s" min="40" max="180" step="10" value="120"></div>
+            </div>`;
+        case 'heron':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>📐 Heron’s Formula &amp; Track Stagger (Ch 6)</span><span>Tap Sides</span></div>
+              <div class="lab-controls" style="margin-top:2px;">
+                <button class="mini-btn active her-btn" data-sides="5,12,13">5-12-13</button>
+                <button class="mini-btn her-btn" data-sides="3,4,5">3-4-5</button>
+                <button class="mini-btn her-btn" data-sides="7,8,9">7-8-9</button>
+                <button class="mini-btn her-btn" data-sides="6,6,6">Equilateral 6</button>
+              </div>
+              <div class="lab-readout" id="her-out"></div>
+            </div>`;
+        case 'prob':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>🎲 Coin Toss Lab (Ch 7.2)</span><span>Theoretical = 50%</span></div>
+              <div class="lab-controls" style="margin-top:2px;">
+                <button class="mini-btn active" id="prob-10">Toss 10×</button>
+                <button class="mini-btn" id="prob-100">Toss 100×</button>
+                <button class="mini-btn" id="prob-reset">Reset</button>
+              </div>
+              <div class="lab-readout" id="prob-out">Tap Toss to test Empirical vs Theoretical!</div>
+            </div>`;
+        case 'seq':
+          return `
+            <div class="lab-box">
+              <div class="lab-header"><span>🗼 Tower of Hanoi &amp; GP Growth (Ch 8)</span><span>Moves = 2ⁿ − 1</span></div>
+              <div class="slider-row"><span>Disks (n): <b id="seq-v">4</b></span><input type="range" id="seq-s" min="1" max="10" value="4"></div>
+              <div class="lab-readout" id="seq-out"></div>
+            </div>`;
+        default: return '';
+      }
+    }
+
+    function wireLabs() {
+      // 1. Converse Flipper
+      const convData = [
+        { p: 'If it rains, then the road is wet.', q: 'If the road is wet, then it has rained.', pt: 'TRUE ✅', qt: 'FALSE ❌ (Water tanker spilled!)' },
+        { p: 'If a number is a multiple of 6, it is a multiple of 3.', q: 'If a number is a multiple of 3, it is a multiple of 6.', pt: 'TRUE ✅', qt: 'FALSE ❌ (Counterexample: 9)' },
+        { p: 'If n is a perfect square, n has an odd number of factors.', q: 'If n has an odd number of factors, n is a perfect square.', pt: 'TRUE ✅', qt: 'TRUE ✅ (Both hold!)' },
+        { p: 'If a triangle is right-angled, then a² + b² = c².', q: 'If a² + b² = c², then the triangle is right-angled.', pt: 'TRUE ✅', qt: 'TRUE ✅ (Baudhāyana–Pythagoras!)' }
+      ];
+      const convBody = document.getElementById('conv-body-r-ch9-converse');
+      if (convBody) {
+        let ci = 0, flipped = false;
+        const drawConv = () => {
+          const item = convData[ci];
+          document.getElementById('conv-idx-r-ch9-converse').textContent = `${ci + 1} / ${convData.length}`;
+          convBody.innerHTML = flipped
+            ? `<div style="color:#9d174d;font-weight:800;">CONVERSE (If Q → P):</div><div>${item.q}</div><div style="margin-top:4px;font-weight:800;">Verdict: ${item.qt}</div>`
+            : `<div style="color:#be185d;font-weight:800;">PROPOSITION (If P → Q):</div><div>${item.p}</div><div style="margin-top:4px;font-weight:800;">Verdict: ${item.pt}</div>`;
+        };
+        drawConv();
+        document.getElementById('conv-flip-r-ch9-converse').addEventListener('click', () => { flipped = !flipped; drawConv(); });
+        document.getElementById('conv-next-r-ch9-converse').addEventListener('click', () => { ci = (ci + 1) % convData.length; flipped = false; drawConv(); });
+      }
+
+      // 2. Lemonade Mixer
+      const ls1 = document.getElementById('lem-s1'), ls2 = document.getElementById('lem-s2');
+      if (ls1 && ls2) {
+        const updLem = () => {
+          const v1 = Number(ls1.value), v2 = Number(ls2.value);
+          document.getElementById('lem-v1').textContent = v1;
+          document.getElementById('lem-v2').textContent = v2;
+          const pct = ((v1 * 10 + v2 * 20) / (v1 + v2)).toFixed(2);
+          document.getElementById('lem-out').textContent = `Weighted Mix = (${v1}×10% + ${v2}×20%) / ${v1 + v2} = ${pct}%`;
+        };
+        ls1.addEventListener('input', updLem); ls2.addEventListener('input', updLem); updLem();
+      }
+
+      // 3. Stacked Bar
+      const stkToggle = document.getElementById('stk-toggle');
+      if (stkToggle) {
+        let mode100 = false;
+        const rows = [
+          { yr: '2005 (1000 kWh)', vals: [360, 300, 120, 220], total: 1000 },
+          { yr: '2025 (1600 kWh)', vals: [240, 720, 320, 320], total: 1600 }
+        ];
+        const cols = ['#38bdf8', '#f472b6', '#fbbf24', '#34d399'];
+        const drawStk = () => {
+          stkToggle.textContent = mode100 ? 'Mode: 100% Share' : 'Mode: Raw kWh';
+          document.getElementById('stk-bars').innerHTML = rows.map(row => {
+            const wScale = mode100 ? 100 : (row.total / 1600) * 100;
+            const segs = row.vals.map((v, i) => `<div style="width:${(v/row.total)*100}%;background:${cols[i]};height:100%;"></div>`).join('');
+            return `<div><div style="font-size:11px;font-weight:700;margin-bottom:3px;">${row.yr} — Cooling: ${((row.vals[1]/row.total)*100).toFixed(0)}%</div>
+              <div class="bar-track"><div style="width:${wScale}%;display:flex;height:100%;transition:width 0.3s;">${segs}</div></div></div>`;
+          }).join('');
+        };
+        drawStk();
+        stkToggle.addEventListener('click', () => { mode100 = !mode100; drawStk(); });
+      }
+
+      // 4. GCD Race
+      const gcdOut = document.getElementById('gcd-out');
+      if (gcdOut) {
+        const runGcd = (a, b) => {
+          let ea = a, eb = b, eSteps = 0;
+          while (ea !== eb && eSteps < 200) { if (ea > eb) ea -= eb; else eb -= ea; eSteps++; }
+          let aa = a, ab = b, aSteps = 0, trace = [`(${aa},${ab})`];
+          while (ab !== 0 && aSteps < 50) { const r = aa % ab; aa = ab; ab = r; aSteps++; trace.push(`(${aa},${ab})`); }
+          gcdOut.innerHTML = `GCD(${a}, ${b}) = <b>${aa}</b><br>Euclid: ${eSteps} steps | Āryabhaṭa: <b>${aSteps} steps</b><br>${trace.join(' → ')}`;
+        };
+        runGcd(48, 18);
+        document.querySelectorAll('.gcd-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.gcd-preset').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            runGcd(Number(btn.dataset.a), Number(btn.dataset.b));
+          });
+        });
+      }
+
+      // 5. Quad Tiling
+      const qSlider = document.getElementById('quad-s');
+      if (qSlider) {
+        const drawQuad = () => {
+          const k = Number(qSlider.value);
+          document.getElementById('quad-val').textContent = k;
+          const cx = 140, cy = 47;
+          const p1 = `${cx},${cy} ${cx+55},${cy-18+k*0.3} ${cx+42},${cy-42} ${cx-14},${cy-26}`;
+          const p2 = `${cx},${cy} ${cx-14},${cy-26} ${cx-58},${cy-12} ${cx-40},${cy+20-k*0.2}`;
+          const p3 = `${cx},${cy} ${cx-40},${cy+20-k*0.2} ${cx-10},${cy+44} ${cx+26},${cy+30}`;
+          const p4 = `${cx},${cy} ${cx+26},${cy+30} ${cx+64},${cy+16} ${cx+55},${cy-18+k*0.3}`;
+          document.getElementById('quad-svg').innerHTML = `
+            <polygon points="${p1}" fill="rgba(255,46,147,0.65)" stroke="#111827" stroke-width="1.5"/>
+            <polygon points="${p2}" fill="rgba(56,189,248,0.65)" stroke="#111827" stroke-width="1.5"/>
+            <polygon points="${p3}" fill="rgba(251,191,36,0.65)" stroke="#111827" stroke-width="1.5"/>
+            <polygon points="${p4}" fill="rgba(52,211,153,0.65)" stroke="#111827" stroke-width="1.5"/>
+            <circle cx="${cx}" cy="${cy}" r="12" fill="#ffffff" stroke="#db2777" stroke-width="1.5"/>
+            <text x="${cx}" y="${cy+4}" fill="#be185d" font-size="9" font-weight="800" text-anchor="middle">360°</text>`;
+        };
+        drawQuad(); qSlider.addEventListener('input', drawQuad);
+      }
+
+      // 6. Radha's Fruit Cart
+      const rx = document.getElementById('rad-x'), ry = document.getElementById('rad-y');
+      if (rx && ry) {
+        const updRad = () => {
+          const x = Number(rx.value), y = Number(ry.value);
+          document.getElementById('rad-x-v').textContent = x;
+          document.getElementById('rad-y-v').textContent = y;
+          const total = 60 * x + 50 * y;
+          const status = total === 280 ? '✅ Exact Solution!' : total < 280 ? `₹${280 - total} under` : `₹${total - 280} over`;
+          document.getElementById('rad-out').textContent = `60(${x}) + 50(${y}) = ₹${total} • ${status}`;
+        };
+        rx.addEventListener('input', updRad); ry.addEventListener('input', updRad); updRad();
+      }
+
+      // 7. Pair of Lines
+      const pairSvg = document.getElementById('pair-svg');
+      if (pairSvg) {
+        const cases = {
+          unique: { eq: 'x+3y=6 & 2x−3y=12 → a₁/a₂ ≠ b₁/b₂ → Unique (6, 0)', svg: '<line x1="20" y1="20" x2="240" y2="74" stroke="#38bdf8" stroke-width="3"/><line x1="30" y1="80" x2="220" y2="12" stroke="#ff2e93" stroke-width="3"/><circle cx="132" cy="48" r="6" fill="#be185d"/>' },
+          parallel: { eq: 'x+2y−4=0 & 2x+4y−12=0 → a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → No Solution', svg: '<line x1="25" y1="70" x2="235" y2="18" stroke="#38bdf8" stroke-width="3"/><line x1="25" y1="84" x2="235" y2="32" stroke="#ff2e93" stroke-width="3"/>' },
+          coincident: { eq: '2x+3y=9 & 4x+6y=18 → a₁/a₂ = b₁/b₂ = c₁/c₂ → ∞ Solutions', svg: '<line x1="25" y1="72" x2="235" y2="16" stroke="#38bdf8" stroke-width="7" opacity="0.5"/><line x1="25" y1="72" x2="235" y2="16" stroke="#db2777" stroke-width="2.5" stroke-dasharray="6,4"/>' }
+        };
+        const setPair = (k) => {
+          pairSvg.innerHTML = `<line x1="130" y1="4" x2="130" y2="84" stroke="rgba(17,24,39,0.2)"/><line x1="10" y1="44" x2="250" y2="44" stroke="rgba(17,24,39,0.2)"/>${cases[k].svg}`;
+          document.getElementById('pair-out').textContent = cases[k].eq;
+        };
+        setPair('unique');
+        document.querySelectorAll('.pair-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active'); setPair(btn.dataset.case);
+          });
+        });
+      }
+
+      // 8. 3D Solids
+      const solOut = document.getElementById('sol-out');
+      if (solOut) {
+        const solids = {
+          cube: 'Cube (a=6 cm): Vol = 6³ = 216 cm³ | TSA = 6a² = 216 cm²',
+          cuboid: 'Cuboid (9×6×4 cm): Vol = 216 cm³ | TSA = 228 cm² (+12 cm² more!)',
+          cone: 'Cone (r=5, h=12, l=13 cm): CSA = 65π | Vol = 100π ≈ 314.16 cm³',
+          hemi: 'Hemispherical Bowl (r=3.5 cm): Vol = ⅔πr³ ≈ 89.8 cm³'
+        };
+        solOut.textContent = solids.cube;
+        document.querySelectorAll('.sol-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.sol-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active'); solOut.textContent = solids[btn.dataset.sol];
+          });
+        });
+      }
+
+      // 9. Coordinate Distance from A(3,4)
+      const cxs = document.getElementById('cx-s'), cys = document.getElementById('cy-s');
+      if (cxs && cys) {
+        const updC = () => {
+          const x = Number(cxs.value), y = Number(cys.value);
+          document.getElementById('cx-v').textContent = x;
+          document.getElementById('cy-v').textContent = y;
+          const dx = x - 3, dy = y - 4;
+          const d = Math.sqrt(dx*dx + dy*dy).toFixed(2);
+          document.getElementById('coord-out').textContent = `A(3,4)→D(${x},${y}): Δx=${dx}, Δy=${dy} → Dist = ${d} • Mid = (${(3+x)/2}, ${(4+y)/2})`;
+        };
+        cxs.addEventListener('input', updC); cys.addEventListener('input', updC); updC();
+      }
+
+      // 10. Chess Club Linear Polynomial
+      const la = document.getElementById('lin-a'), lb = document.getElementById('lin-b');
+      if (la && lb) {
+        const updLin = () => {
+          const a = Number(la.value), b = Number(lb.value);
+          document.getElementById('lin-av').textContent = a;
+          document.getElementById('lin-bv').textContent = b;
+          const c0 = b, c6 = a * 6 + b;
+          const sy = val => Math.max(10, Math.min(76, 74 - (val / 900) * 62));
+          const tag = a > 0 ? 'Growth ↗' : a < 0 ? 'Decay ↘' : 'Flat →';
+          document.getElementById('lin-svg').innerHTML = `
+            <line x1="30" y1="74" x2="245" y2="74" stroke="rgba(17,24,39,0.22)"/>
+            <line x1="30" y1="8" x2="30" y2="74" stroke="rgba(17,24,39,0.22)"/>
+            <line x1="30" y1="${sy(c0)}" x2="230" y2="${sy(c6)}" stroke="#db2777" stroke-width="3"/>
+            <circle cx="30" cy="${sy(c0)}" r="4" fill="#ff2e93"/>
+            <circle cx="230" cy="${sy(c6)}" r="4" fill="#1d4ed8"/>
+            <text x="40" y="20" fill="#111827" font-size="11" font-weight="800">C(m) = ${a}m + ${b} (${tag}) • 6 matches = ₹${c6}</text>`;
+        };
+        la.addEventListener('input', updLin); lb.addEventListener('input', updLin); updLin();
+      }
+
+      // 11. Square Root Spiral
+      const spiS = document.getElementById('spi-s');
+      if (spiS) {
+        const drawSpi = () => {
+          const n = Number(spiS.value);
+          document.getElementById('spi-v').textContent = n;
+          const cx = 130, cy = 52, sc = 15;
+          let ang = 0, x = cx + sc, y = cy, els = '';
+          const palette = ['#ff2e93','#f59e0b','#10b981','#38bdf8','#a855f7'];
+          for (let i = 1; i < n; i++) {
+            const perp = ang + Math.PI / 2;
+            const nx = x + Math.cos(perp) * sc, ny = y - Math.sin(perp) * sc;
+            els += `<polygon points="${cx},${cy} ${x.toFixed(1)},${y.toFixed(1)} ${nx.toFixed(1)},${ny.toFixed(1)}" fill="${palette[i%palette.length]}" fill-opacity="0.35" stroke="#111827" stroke-width="1.2"/>`;
+            x = nx; y = ny; ang = Math.atan2(cy - y, x - cx);
+          }
+          els += `<text x="12" y="18" fill="#be185d" font-size="11" font-weight="800">Hypotenuse = √${n} ≈ ${Math.sqrt(n).toFixed(3)}</text>`;
+          document.getElementById('spi-svg').innerHTML = els;
+        };
+        drawSpi(); spiS.addEventListener('input', drawSpi);
+      }
+
+      // 12. Algebra Tiles (40+3)^2
+      const tas = document.getElementById('ta-s'), tbs = document.getElementById('tb-s');
+      if (tas && tbs) {
+        const drawTiles = () => {
+          const a = Number(tas.value), b = Number(tbs.value);
+          document.getElementById('ta-v').textContent = a;
+          document.getElementById('tb-v').textContent = b;
+          const S = 74, aw = 52, bw = 22, ox = 92, oy = 9;
+          document.getElementById('tile-svg').innerHTML = `
+            <rect x="${ox}" y="${oy}" width="${aw}" height="${aw}" fill="#1d4ed8" fill-opacity="0.7" stroke="#111827"/>
+            <rect x="${ox+aw}" y="${oy}" width="${bw}" height="${aw}" fill="#f59e0b" fill-opacity="0.75" stroke="#111827"/>
+            <rect x="${ox}" y="${oy+aw}" width="${aw}" height="${bw}" fill="#f59e0b" fill-opacity="0.75" stroke="#111827"/>
+            <rect x="${ox+aw}" y="${oy+aw}" width="${bw}" height="${bw}" fill="#ff2e93" fill-opacity="0.8" stroke="#111827"/>
+            <text x="${ox+aw/2}" y="${oy+aw/2+4}" fill="#111827" font-size="10" font-weight="800" text-anchor="middle">${a*a}</text>
+            <text x="${ox+aw+bw/2}" y="${oy+aw+bw/2+3}" fill="#111827" font-size="8.5" font-weight="800" text-anchor="middle">${b*b}</text>`;
+          document.getElementById('tile-out').textContent = `(${a}+${b})² = ${a*a} + 2(${a*b}) + ${b*b} = ${(a+b)*(a+b)}`;
+        };
+        drawTiles(); tas.addEventListener('input', drawTiles); tbs.addEventListener('input', drawTiles);
+      }
+
+      // 13. Circle Theorem
+      const cirS = document.getElementById('cir-s');
+      if (cirS) {
+        const drawCir = () => {
+          const ang = Number(cirS.value);
+          document.getElementById('cir-v').textContent = ang;
+          const cx = 130, cy = 48, r = 36, half = (ang * Math.PI / 180) / 2;
+          const ax = cx - r * Math.sin(half), ay = cy + r * Math.cos(half);
+          const bx = cx + r * Math.sin(half), by = cy + r * Math.cos(half);
+          document.getElementById('cir-svg').innerHTML = `
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="2"/>
+            <polyline points="${ax},${ay} ${cx},${cy} ${bx},${by}" fill="none" stroke="#db2777" stroke-width="2.5"/>
+            <polyline points="${ax},${ay} ${cx},${cy-r} ${bx},${by}" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="${cx}" cy="${cy}" r="3.5" fill="#be185d"/>
+            <text x="12" y="24" fill="#be185d" font-size="11" font-weight="800">Centre = ${ang}°</text>
+            <text x="12" y="42" fill="#1d4ed8" font-size="11" font-weight="800">Edge = ${ang/2}°${ang===180?' (Semicircle!)':''}</text>`;
+        };
+        drawCir(); cirS.addEventListener('input', drawCir);
+      }
+
+      // 14. Heron's Formula
+      const herOut = document.getElementById('her-out');
+      if (herOut) {
+        const calcHer = (str) => {
+          const [a, b, c] = str.split(',').map(Number);
+          const s = (a + b + c) / 2;
+          const area = Math.sqrt(s * (s - a) * (s - b) * (s - c)).toFixed(2);
+          herOut.textContent = `(${a},${b},${c}) → s = ${s} → Area = √(${s}×${s-a}×${s-b}×${s-c}) = ${area} cm²`;
+        };
+        calcHer('5,12,13');
+        document.querySelectorAll('.her-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.her-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active'); calcHer(btn.dataset.sides);
+          });
+        });
+      }
+
+      // 15. Probability Coin Sim
+      const pOut = document.getElementById('prob-out');
+      if (pOut) {
+        let heads = 0, total = 0;
+        const toss = (n) => {
+          for (let i = 0; i < n; i++) { total++; if (Math.random() < 0.5) heads++; }
+          pOut.textContent = `Heads: ${heads}/${total} → Empirical P(H) = ${(heads/total).toFixed(3)} (Theoretical: 0.500)`;
+        };
+        document.getElementById('prob-10').addEventListener('click', () => toss(10));
+        document.getElementById('prob-100').addEventListener('click', () => toss(100));
+        document.getElementById('prob-reset').addEventListener('click', () => { heads = 0; total = 0; pOut.textContent = 'Reset! Tap Toss 10× or 100×.'; });
+      }
+
+      // 16. Sequences & Tower of Hanoi
+      const seqS = document.getElementById('seq-s');
+      if (seqS) {
+        const updSeq = () => {
+          const n = Number(seqS.value);
+          document.getElementById('seq-v').textContent = n;
+          document.getElementById('seq-out').textContent = `n = ${n} disks → 2^${n} − 1 = ${(Math.pow(2, n) - 1).toLocaleString()} minimum moves!`;
+        };
+        updSeq(); seqS.addEventListener('input', updSeq);
+      }
+    }
+
+    // =========================================================================
+    // 8. RENDER REELS FEED
+    // =========================================================================
+    function renderReels() {
+      const feed = document.getElementById('reels-feed');
+      const list = getFilteredReels();
+      if (list.length === 0) {
+        feed.innerHTML = `
+          <div style="padding:40px 24px;text-align:center;">
+            <div style="font-size:44px;margin-bottom:10px;">🎉</div>
+            <h3 style="margin:0 0 8px;">No Weak Spots Left!</h3>
+            <p style="color:#4b5563;font-size:13.5px;">You've cleared every weak spot in this filter. Switch back to All Reels to keep your streak going.</p>
+            <button class="exam-btn" id="reset-filter-btn" style="max-width:220px;">Show All Reels</button>
+          </div>`;
+        document.getElementById('reset-filter-btn').addEventListener('click', () => {
+          state.activeFilter = 'all'; saveState(); renderFilters(); renderReels();
+        });
+        return;
+      }
+
+      feed.innerHTML = list.map((r, idx) => {
+        const ch = CHAPTERS.find(c => c.id === r.chId);
+        const liked = state.likedIds.includes(r.id);
+        const saved = state.savedIds.includes(r.id);
+        const weak = state.weakSpotIds.includes(r.id);
+        const chosen = state.answers[r.id];
+        const answered = chosen !== undefined;
+
+        return `
+          <article class="reel-slide" data-reel-idx="${idx}" data-reel-id="${r.id}">
+            <div class="reel-card grad-${r.grad}">
+              <div class="reel-meta">
+                <span class="badge">Ch ${ch.num} • ${r.unitMarks}</span>
+                <span class="badge badge-pdf">${r.part === 1 ? '📘 NCERT Part I' : '📗 NCERT Part II'}</span>
+                <span class="badge badge-comp">${r.comp}</span>
+                ${weak ? '<span class="badge badge-weak">🚩 Weak</span>' : ''}
+              </div>
+              <h2 class="reel-title">${r.title}</h2>
+              <p class="reel-hook">${r.hook}</p>
+
+              ${buildLabHTML(r)}
+
+              <div class="quiz-box">
+                <p class="quiz-q">🎯 Exam Check: ${r.question}</p>
+                <div class="quiz-opts">
+                  ${r.options.map((opt, oi) => {
+                    let cls = '';
+                    if (answered) {
+                      if (oi === r.answer) cls = 'correct';
+                      else if (oi === chosen) cls = 'wrong';
+                    }
+                    return `<button class="opt-btn ${cls}" data-reel="${r.id}" data-opt="${oi}">${opt}</button>`;
+                  }).join('')}
+                </div>
+                <div class="quiz-feedback ${answered ? (chosen === r.answer ? 'show ok' : 'show bad') : ''}" id="fb-${r.id}">
+                  ${answered ? (chosen === r.answer ? '✅ Spot on! ' : '🚩 Added to Weak Spots! ') + r.explanation : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="action-rail">
+              <div class="rail-wrap">
+                <button class="rail-btn ${liked ? 'liked' : ''}" data-act="like" data-id="${r.id}" title="Like">❤️</button>
+                <span class="rail-lbl">${liked ? 'Liked' : 'Like'}</span>
+              </div>
+              <div class="rail-wrap">
+                <button class="rail-btn ${saved ? 'saved' : ''}" data-act="save" data-id="${r.id}" title="Save for Exam">🔖</button>
+                <span class="rail-lbl">${saved ? 'Saved' : 'Save'}</span>
+              </div>
+              <div class="rail-wrap">
+                <button class="rail-btn ${weak ? 'flagged' : ''}" data-act="weak" data-id="${r.id}" title="Flag Weak Spot">🚩</button>
+                <span class="rail-lbl">Weak</span>
+              </div>
+              <div class="rail-wrap">
+                <button class="rail-btn tutor-cta" data-act="tutor" data-id="${r.id}" title="Ask Offline Tutor">🤖</button>
+                <span class="rail-lbl">Doubt</span>
+              </div>
+              <div class="rail-wrap">
+                <button class="rail-btn" data-act="steps" data-id="${r.id}" title="Steps & Think and Reflect">💡</button>
+                <span class="rail-lbl">Steps</span>
+              </div>
+              <div class="rail-wrap">
+                <button class="rail-btn" data-act="next" data-idx="${idx}" title="Next Reel">⬇️</button>
+                <span class="rail-lbl">${idx + 1}/${list.length}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      feed.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rid = btn.dataset.reel, oi = Number(btn.dataset.opt);
+          const reel = REELS.find(x => x.id === rid);
+          const firstTry = state.answers[rid] === undefined;
+          state.answers[rid] = oi;
+
+          if (oi === reel.answer) {
+            if (!state.completedIds.includes(rid)) state.completedIds.push(rid);
+            if (firstTry) state.xp += 25;
+            const wi = state.weakSpotIds.indexOf(rid);
+            if (wi > -1) { state.weakSpotIds.splice(wi, 1); showToast('🎉 Weak Spot Mastered! +25 XP'); }
+            else showToast(firstTry ? '⚡ Correct! +25 XP' : '✅ Correct!');
+          } else {
+            if (!state.weakSpotIds.includes(rid)) state.weakSpotIds.push(rid);
+            showToast('🚩 Added to Weak Spots — tap 🤖 Doubt for help!', true);
+          }
+          saveState(); updateHeaderStats(); renderFilters();
+          const slide = feed.querySelector(`[data-reel-id="${rid}"]`);
+          slide.querySelectorAll('.opt-btn').forEach((b, i) => {
+            b.classList.remove('correct', 'wrong');
+            if (i === reel.answer) b.classList.add('correct');
+            else if (i === oi) b.classList.add('wrong');
+          });
+          const fb = document.getElementById(`fb-${rid}`);
+          fb.className = `quiz-feedback show ${oi === reel.answer ? 'ok' : 'bad'}`;
+          fb.textContent = (oi === reel.answer ? '✅ Spot on! ' : '🚩 Added to Weak Spots! ') + reel.explanation;
+          slide.querySelector('[data-act="weak"]').classList.toggle('flagged', state.weakSpotIds.includes(rid));
+        });
+      });
+
+      feed.querySelectorAll('.rail-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.act, id = btn.dataset.id;
+          if (act === 'like') {
+            toggleId(state.likedIds, id);
+            btn.classList.toggle('liked', state.likedIds.includes(id));
+            btn.nextElementSibling.textContent = state.likedIds.includes(id) ? 'Liked' : 'Like';
+            saveState();
+          } else if (act === 'save') {
+            toggleId(state.savedIds, id);
+            btn.classList.toggle('saved', state.savedIds.includes(id));
+            btn.nextElementSibling.textContent = state.savedIds.includes(id) ? 'Saved' : 'Save';
+            showToast(state.savedIds.includes(id) ? '🔖 Saved for Exam!' : 'Removed from Saved');
+            saveState();
+          } else if (act === 'weak') {
+            toggleId(state.weakSpotIds, id);
+            btn.classList.toggle('flagged', state.weakSpotIds.includes(id));
+            showToast(state.weakSpotIds.includes(id) ? '🚩 Flagged as Weak Spot' : 'Cleared Weak Spot', state.weakSpotIds.includes(id));
+            saveState(); updateHeaderStats(); renderFilters();
+          } else if (act === 'tutor') {
+            openTutorForReel(REELS.find(x => x.id === id));
+          } else if (act === 'steps') {
+            openStepsDrawer(REELS.find(x => x.id === id));
+          } else if (act === 'next') {
+            const nextIdx = (Number(btn.dataset.idx) + 1) % list.length;
+            const target = feed.querySelector(`[data-reel-idx="${nextIdx}"]`);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      wireLabs();
+    }
+
+    function toggleId(arr, id) {
+      const i = arr.indexOf(id);
+      if (i > -1) arr.splice(i, 1); else arr.push(id);
+    }
+
+    function openStepsDrawer(r) {
+      const ch = CHAPTERS.find(c => c.id === r.chId);
+      document.getElementById('drawer-content').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="badge">Ch ${ch.num}: ${ch.title}</span>
+          <button class="mini-btn" id="close-drawer">✕</button>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:17px;font-weight:900;">💡 CBSE Step-by-Step Solution</h3>
+        <p style="margin:0 0 12px;font-size:13.5px;line-height:1.5;color:#1f2937;">${r.explanation}</p>
+        <div style="background:#fce7f3;border:1px solid #f9a8d4;border-radius:14px;padding:12px;">
+          <div style="font-size:11.5px;font-weight:800;color:#9d174d;margin-bottom:4px;">🧠 THINK AND REFLECT (GANITA MANJARI)</div>
+          <div style="font-size:13px;line-height:1.45;color:#111827;">${r.reflect}</div>
+        </div>
+        <button class="exam-btn" id="drawer-ask-tutor" style="margin-top:12px;">🤖 Still have a doubt? Ask Tanya</button>
+      `;
+      document.getElementById('drawer-overlay').classList.add('open');
+      document.getElementById('close-drawer').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-ask-tutor').addEventListener('click', () => { closeDrawer(); openTutorForReel(r); });
+    }
+    function closeDrawer() { document.getElementById('drawer-overlay').classList.remove('open'); }
+
+    // =========================================================================
+    // 9. CHAPTERS MAP, EXAM LAB, SAVED & WEAK SPOTS
+    // =========================================================================
+    function renderChapters() {
+      const pane = document.getElementById('chapters-pane');
+      const pct = Math.round((state.completedIds.length / REELS.length) * 100);
+      const renderList = (partNum) => CHAPTERS.filter(c => c.part === partNum).map(c => {
+        const chReels = REELS.filter(r => r.chId === c.id);
+        const chDone = chReels.filter(r => state.completedIds.includes(r.id)).length;
+        const chWeak = chReels.filter(r => state.weakSpotIds.includes(r.id)).length;
+        return `
+          <div class="ch-row" data-jump-ch="${c.id}">
+            <div class="ch-num ${partNum === 2 ? 'p2' : ''}">${c.num}</div>
+            <div class="ch-info">
+              <div class="ch-name">${c.title}</div>
+              <div class="ch-meta">${c.unit} (${c.marks}M) • ${chDone}/${chReels.length} Reels ${chWeak ? `• 🚩 ${chWeak} weak` : ''}</div>
+            </div>
+            <button class="ch-go">Swipe →</button>
+          </div>`;
+      }).join('');
+
+      pane.innerHTML = `
+        <div class="card" style="background:var(--g0);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:15px;font-weight:900;">Complete Ganita Manjari (2026–27)</div>
+              <div style="font-size:12px;color:#374151;margin-top:2px;">All 14 Chapters (Part I + II PDFs) • 80+20 Marks</div>
+            </div>
+            <div style="font-size:22px;font-weight:900;color:#9d174d;">${pct}%</div>
+          </div>
+          <div class="bar-track" style="margin-top:10px;"><div style="width:${pct}%;background:linear-gradient(90deg,#ff2e93,#f59e0b,#10b981);"></div></div>
+        </div>
+        <div class="section-h">📘 Part I — Complete Uploaded NCERT PDFs (Ch 1–8)</div>
+        ${renderList(1)}
+        <div class="section-h">📗 Part II — Complete Uploaded NCERT PDFs (Ch 9–14)</div>
+        ${renderList(2)}
+      `;
+      pane.querySelectorAll('.ch-row').forEach(row => {
+        row.addEventListener('click', () => { state.activeFilter = row.dataset.jumpCh; saveState(); switchTab('reels'); });
+      });
+    }
+
+    function renderExamLab() {
+      const pane = document.getElementById('exam-pane');
+      if (!examSession) {
+        pane.innerHTML = `
+          <div class="exam-hero">
+            <div class="badge" style="margin-bottom:8px;">CBSE 2026–27 COMPETENCY ENGINE</div>
+            <h2 style="margin:0 0 6px;font-size:21px;font-weight:900;">Quick Exam Sprint</h2>
+            <p style="margin:0;font-size:13px;opacity:0.92;line-height:1.45;">
+              Timed questions across all 14 chapters tagged by CBSE weightage: Remembering (54%), Applying (24%), and Analysing (22%).
+            </p>
+            <button class="exam-btn" id="start-sprint-5">⚡ Start 5-Question Sprint (3 min)</button>
+            <button class="exam-btn secondary" id="start-sprint-all">🏆 Full 10-Question CBSE Mock (6 min)</button>
+            <button class="exam-btn secondary" id="start-weak-drill" ${state.weakSpotIds.length === 0 ? 'disabled style="opacity:0.45"' : ''}>
+              🚩 Weak-Spot Rescue Drill (${state.weakSpotIds.length} queued)
+            </button>
+          </div>
+          <div class="card">
+            <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">CBSE Question Paper Weightage (80 Marks)</div>
+            <div class="stat-grid">
+              <div class="stat-tile"><div class="stat-val" style="color:#0369a1;">54%</div><div class="stat-lbl">Remembering</div></div>
+              <div class="stat-tile"><div class="stat-val" style="color:#b45309;">24%</div><div class="stat-lbl">Applying</div></div>
+              <div class="stat-tile"><div class="stat-val" style="color:#be185d;">22%</div><div class="stat-lbl">Analysing</div></div>
+            </div>
+          </div>`;
+        document.getElementById('start-sprint-5').addEventListener('click', () => startExam(5, false));
+        document.getElementById('start-sprint-all').addEventListener('click', () => startExam(10, false));
+        document.getElementById('start-weak-drill').addEventListener('click', () => startExam(state.weakSpotIds.length, true));
+        return;
+      }
+
+      if (examSession.done) {
+        const pct = Math.round((examSession.score / examSession.qs.length) * 100);
+        pane.innerHTML = `
+          <div class="card" style="text-align:center;padding:22px 16px;">
+            <div style="font-size:46px;">${pct >= 80 ? '🏆' : pct >= 50 ? '🔥' : '💪'}</div>
+            <h2 style="margin:6px 0;font-size:24px;font-weight:900;">${examSession.score} / ${examSession.qs.length} (${pct}%)</h2>
+            <p style="color:#374151;font-size:13px;margin:0 0 14px;">Earned +${examSession.score * 20} XP! Missed items are queued in Weak Spots.</p>
+            <button class="exam-btn" id="exam-back-btn">Back to Exam Lab</button>
+            <button class="exam-btn secondary" id="exam-goto-weak">Review Weak Spots (${state.weakSpotIds.length})</button>
+          </div>`;
+        document.getElementById('exam-back-btn').addEventListener('click', () => { examSession = null; renderExamLab(); });
+        document.getElementById('exam-goto-weak').addEventListener('click', () => { examSession = null; switchTab('saved'); });
+        return;
+      }
+
+      const q = examSession.qs[examSession.idx];
+      const mins = Math.floor(examSession.secsLeft / 60), secs = String(examSession.secsLeft % 60).padStart(2, '0');
+      pane.innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="badge">Q ${examSession.idx + 1} / ${examSession.qs.length} • ${q.comp}</span>
+            <span class="badge" style="background:#ffe4e6;color:#9f1239;">⏱ ${mins}:${secs}</span>
+          </div>
+          <h3 style="margin:0 0 12px;font-size:15.5px;line-height:1.4;">${q.question}</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${q.options.map((opt, oi) => `<button class="opt-btn" style="padding:11px 12px;font-size:13.5px;" data-exam-opt="${oi}">${opt}</button>`).join('')}
+          </div>
+          <div class="quiz-feedback" id="exam-fb"></div>
+          <button class="exam-btn" id="exam-next-btn" style="display:none;">Next Question →</button>
+        </div>`;
+
+      pane.querySelectorAll('[data-exam-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (examSession.answeredCurr) return;
+          examSession.answeredCurr = true;
+          const oi = Number(btn.dataset.examOpt), ok = oi === q.answer;
+          pane.querySelectorAll('[data-exam-opt]').forEach((b, i) => {
+            if (i === q.answer) b.classList.add('correct'); else if (i === oi) b.classList.add('wrong');
+          });
+          if (ok) {
+            examSession.score++; state.xp += 20;
+            if (!state.completedIds.includes(q.id)) state.completedIds.push(q.id);
+            const wi = state.weakSpotIds.indexOf(q.id); if (wi > -1) state.weakSpotIds.splice(wi, 1);
+          } else if (!state.weakSpotIds.includes(q.id)) state.weakSpotIds.push(q.id);
+          saveState(); updateHeaderStats();
+          const fb = document.getElementById('exam-fb');
+          fb.className = `quiz-feedback show ${ok ? 'ok' : 'bad'}`;
+          fb.textContent = (ok ? '✅ Correct! ' : '🚩 Added to Weak Spots. ') + q.explanation;
+          const nxt = document.getElementById('exam-next-btn');
+          nxt.style.display = 'block';
+          nxt.textContent = examSession.idx === examSession.qs.length - 1 ? 'Finish Sprint 🏆' : 'Next Question →';
+        });
+      });
+
+      document.getElementById('exam-next-btn').addEventListener('click', () => {
+        examSession.idx++; examSession.answeredCurr = false;
+        if (examSession.idx >= examSession.qs.length) { clearInterval(examTimerHandle); examSession.done = true; }
+        renderExamLab();
+      });
+    }
+
+    function startExam(count, weakOnly) {
+      clearInterval(examTimerHandle);
+      const pool = weakOnly ? REELS.filter(r => state.weakSpotIds.includes(r.id)) : [...REELS].sort(() => Math.random() - 0.5);
+      const qs = pool.slice(0, Math.max(1, count));
+      examSession = { qs, idx: 0, score: 0, answeredCurr: false, done: false, secsLeft: qs.length * 36 };
+      examTimerHandle = setInterval(() => {
+        if (!examSession || examSession.done) { clearInterval(examTimerHandle); return; }
+        examSession.secsLeft--;
+        if (examSession.secsLeft <= 0) { examSession.done = true; clearInterval(examTimerHandle); }
+        if (state.activeTab === 'exam') renderExamLab();
+      }, 1000);
+      renderExamLab();
+    }
+
+    function renderSaved() {
+      const pane = document.getElementById('saved-pane');
+      const weakReels = REELS.filter(r => state.weakSpotIds.includes(r.id));
+      const savedReels = REELS.filter(r => state.savedIds.includes(r.id));
+      pane.innerHTML = `
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="stat-val" style="color:#9d174d;">${state.xp}</div><div class="stat-lbl">Total XP</div></div>
+          <div class="stat-tile"><div class="stat-val" style="color:#047857;">${state.completedIds.length}/${REELS.length}</div><div class="stat-lbl">Mastered</div></div>
+          <div class="stat-tile"><div class="stat-val" style="color:#be123c;">${weakReels.length}</div><div class="stat-lbl">Weak Spots</div></div>
+        </div>
+        <div class="section-h">🚩 Weak Spots to Fix (${weakReels.length})</div>
+        ${weakReels.length === 0
+          ? `<div class="card" style="font-size:13px;color:#4b5563;">No weak spots right now! Missed exam checks or flagged Reels appear here.</div>`
+          : weakReels.map(r => `
+            <div class="ch-row" data-open-reel="${r.chId}">
+              <div class="ch-num" style="background:#f43f5e;">🚩</div>
+              <div class="ch-info"><div class="ch-name">${r.title}</div><div class="ch-meta">${r.comp} • Tap to re-solve &amp; clear</div></div>
+              <button class="ch-go">Fix →</button>
+            </div>`).join('')}
+        <div class="section-h">🔖 Saved for Exam (${savedReels.length})</div>
+        ${savedReels.length === 0
+          ? `<div class="card" style="font-size:13px;color:#4b5563;">Tap 🔖 on any Reel to save it for exam revision.</div>`
+          : savedReels.map(r => `
+            <div class="ch-row" data-open-reel="${r.chId}">
+              <div class="ch-num" style="background:#f59e0b;">🔖</div>
+              <div class="ch-info"><div class="ch-name">${r.title}</div><div class="ch-meta">${r.unitMarks}</div></div>
+              <button class="ch-go">Open →</button>
+            </div>`).join('')}
+        <div class="card" style="background:#ffffff;border-color:#f9a8d4;">
+          <div style="font-size:14px;font-weight:900;color:#065f46;margin-bottom:5px;">📲 Offline &amp; iPad Home Screen Install</div>
+          <div style="font-size:12.5px;line-height:1.48;color:#111827;">
+            1. Host the updated PWA zip once (Netlify Drop or GitHub Pages) and open in <b>Safari on iPad</b>.<br>
+            2. Tap <b>Share → Add to Home Screen</b>.<br>
+            3. Launch from your Home Screen — all 14 chapters AND the Tanya Doubt Tutor work 100% offline!
+          </div>
+        </div>`;
+      pane.querySelectorAll('[data-open-reel]').forEach(el => {
+        el.addEventListener('click', () => { state.activeFilter = el.dataset.openReel; saveState(); switchTab('reels'); });
+      });
+    }
+
+    // =========================================================================
+    // 10. NAVIGATION & GLOBAL EVENTS
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+
+      const isReels = tab === 'reels';
+      document.getElementById('stories-strip').style.display = isReels ? 'flex' : 'none';
+      document.getElementById('filter-bar').style.display = isReels ? 'flex' : 'none';
+
+      if (tab === 'reels') { renderFilters(); renderReels(); }
+      else if (tab === 'chapters') renderChapters();
+      else if (tab === 'tutor') renderTutor();
+      else if (tab === 'exam') renderExamLab();
+      else if (tab === 'saved') renderSaved();
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('btn-install').addEventListener('click', () => switchTab('saved'));
+    document.getElementById('btn-streak').addEventListener('click', () => openStory(0));
+    document.getElementById('btn-xp').addEventListener('click', () => switchTab('saved'));
+    document.getElementById('drawer-overlay').addEventListener('click', e => { if (e.target.id === 'drawer-overlay') closeDrawer(); });
+    document.getElementById('story-overlay').addEventListener('click', e => { if (e.target.id === 'story-overlay') closeStory(); });
+
+    // Tutor controls
+    document.getElementById('tutor-send').addEventListener('click', () => {
+      const inp = document.getElementById('tutor-input');
+      sendTutorMsg(inp.value); inp.value = '';
+    });
+    document.getElementById('tutor-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const inp = document.getElementById('tutor-input');
+        sendTutorMsg(inp.value); inp.value = '';
+      }
+    });
+    document.getElementById('tutor-mode-btn').addEventListener('click', () => {
+      state.tutorHintMode = !state.tutorHintMode;
+      saveState(); renderTutor();
+      showToast(state.tutorHintMode ? '⚡ Fast All-Steps Mode ON' : '👩‍🏫 1-on-1 Step-by-Step Coaching ON');
+    });
+    document.getElementById('tutor-clear-btn').addEventListener('click', () => {
+      tutorContextReel = null;
+      activeCoaching = null;
+      state.tutorHistory = [{
+        role: 'bot', tag: 'Tanya • Offline Tutor Ready',
+        text: 'Chat cleared! Ask any CBSE Class 9 Maths doubt (Ch 1–14) or try a live calculation like “gcd(48, 18)” or “distance (3,4) (7,1)”.'
+      }];
+      saveState(); renderTutor();
+    });
+
+    window.addEventListener('keydown', e => {
+      if (state.activeTab !== 'reels') return;
+      const feed = document.getElementById('reels-feed');
+      if (e.key === 'ArrowDown') feed.scrollBy({ top: feed.clientHeight, behavior: 'smooth' });
+      if (e.key === 'ArrowUp') feed.scrollBy({ top: -feed.clientHeight, behavior: 'smooth' });
+    });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    // Light Pink Theme Switcher
+    function applyTheme(themeId) {
+      state.theme = themeId || 'blossom';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === state.theme);
+      });
+    }
+    document.querySelectorAll('.theme-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.setTheme);
+        saveState();
+        showToast('🎨 Switched to ' + btn.textContent.trim() + '!');
+      });
+    });
+    applyTheme(state.theme);
+
+    updateHeaderStats();
+    renderStories();
+    renderFilters();
+    renderReels();
+  })();
+  </script>
+</body>
+</html>

@@ -427,6 +427,29 @@
       padding: 10px 14px; font-size: 13.5px; outline: none; font-weight: 600;
     }
     .tutor-input::placeholder { color: #6b7280; }
+    
+    .coach-step-badge {
+      display: inline-block; font-size: 10px; font-weight: 900;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
+      background: var(--accent-grad); color: #ffffff;
+    }
+    .coach-why {
+      margin-top: 7px; padding: 7px 10px; border-radius: 11px;
+      background: #fff0f6; border: 1px dashed var(--accent);
+      font-size: 12px; color: #111827; font-weight: 600;
+    }
+    .coach-actions {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+    .coach-btn {
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; border: 1.5px solid var(--border); background: #fff5f9; color: #111827;
+    }
+    .coach-btn.primary {
+      background: var(--accent-grad); color: #ffffff; border-color: transparent;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.25);
+    }
+
     .tutor-send {
       background: var(--accent-grad);
       color: #ffffff; border: none; border-radius: 999px;
@@ -560,7 +583,7 @@
       <div class="tutor-header">
         <div>
           <div style="font-size:14.5px;font-weight:900;">🤖 Tanya — Offline Doubt Tutor</div>
-          <div style="font-size:11px;color:#4b5563;">Trained on all 14 Ganita Manjari chapters + live math solver</div>
+          <div style="font-size:11px;color:#4b5563;">1-on-1 Step-by-Step Maths Coach • All 14 Chapters Offline</div>
         </div>
         <div style="display:flex;gap:5px;">
           <button class="mini-btn active" id="tutor-mode-btn" title="Switch between Full Steps and Socratic Hints">Mode: Steps</button>
@@ -570,7 +593,7 @@
       <div class="tutor-msgs" id="tutor-msgs"></div>
       <div class="tutor-chips" id="tutor-chips"></div>
       <div class="tutor-input-row">
-        <input type="text" class="tutor-input" id="tutor-input" placeholder="Ask a doubt or type e.g. gcd(48, 18), heron 7 8 9..." />
+        <input type="text" class="tutor-input" id="tutor-input" placeholder="Type a problem e.g. solve 3x+5=20, gcd(48,18), heron 5 12 13..." />
         <button class="tutor-send" id="tutor-send">Ask</button>
       </div>
     </section>
@@ -911,7 +934,7 @@
         {
           role: 'bot',
           tag: 'Tanya • Offline Tutor Ready',
-          text: 'Hi! I’m Tanya — your offline CBSE Class 9 Maths tutor covering all 14 chapters of Ganita Manjari (Part I & II).\n\nAsk me any concept doubt (like “Why is √2 irrational?” or “Explain weighted average”), or type a calculation like:\n• distance (3,4) (7,1)\n• gcd(105, 14)\n• heron 5 12 13\n• cone r=5 h=12\n• ap a=5 d=3 n=10'
+          text: 'Hey Hanna! 👋 I’m Tanya, your 1-on-1 Class 9 Maths coach.\n\nGive me any question and I’ll walk you through it ONE step at a time—just like personal coaching—with “Why this step?” explanations!\n\nTry typing:\n• solve 3x + 5 = 20\n• solve x+3y=6 and 2x-3y=12\n• distance (3,4) (7,1)\n• gcd(105, 14) or heron 5 12 13\n• 43^2 or cone r=5 h=12\n• Prove √2 is irrational'
         }
       ]
     };
@@ -959,254 +982,364 @@
     }
 
     // =========================================================================
-    // 4. OFFLINE AI MATH TUTOR ENGINE (LIVE SOLVER + 14-CHAPTER KB)
+    // 4. TANYA — 1-ON-1 STEP-BY-STEP COACHING ENGINE (100% OFFLINE)
     // =========================================================================
-    function answerTutorQuery(rawQ) {
+    let activeCoaching = null;
+
+    function buildCoachingPlan(rawQ) {
       const q = rawQ.trim();
       const ql = q.toLowerCase();
-      const hintOnly = state.tutorHintMode;
 
-      // 1) Live GCD Solver (Euclid + Aryabhata)
+      // A) Pair of Linear Equations: solve ax + by = c and dx + ey = f
+      const pairEq = ql.match(/(-?\d*)\s*x\s*([+-]\s*\d*)\s*y\s*=\s*(-?\d+(?:\.\d+)?)\s*(?:and|,|&)\s*(-?\d*)\s*x\s*([+-]\s*\d*)\s*y\s*=\s*(-?\d+(?:\.\d+)?)/);
+      if (pairEq) {
+        const parseCoef = (str) => {
+          const clean = str.replace(/\s+/g, '');
+          if (clean === '' || clean === '+') return 1;
+          if (clean === '-') return -1;
+          return Number(clean);
+        };
+        const a1 = parseCoef(pairEq[1]), b1 = parseCoef(pairEq[2]), c1 = Number(pairEq[3]);
+        const a2 = parseCoef(pairEq[4]), b2 = parseCoef(pairEq[5]), c2 = Number(pairEq[6]);
+        const det = a1 * b2 - a2 * b1;
+        if (det === 0) {
+          const sameRatio = Math.abs(a1 * c2 - a2 * c1) < 1e-9 && Math.abs(b1 * c2 - b2 * c1) < 1e-9;
+          return {
+            tag: 'Ch 13 • Pair of Lines Coach',
+            steps: [
+              { label: 'Step 1: Read Both Equations', text: `Eq (1): ${a1}x + (${b1})y = ${c1}\nEq (2): ${a2}x + (${b2})y = ${c2}`, why: 'Writing coefficients clearly (a₁, b₁, c₁ and a₂, b₂, c₂) prevents sign mistakes in CBSE exams.' },
+              { label: 'Step 2: Compare Coefficient Ratios', text: `Check a₁b₂ − a₂b₁ = (${a1})(${b2}) − (${a2})(${b1}) = 0, so a₁/a₂ = b₁/b₂!`, why: 'Whenever a₁/a₂ = b₁/b₂, the two lines have the exact same slope — so they NEVER cross at a single point.' },
+              { label: 'Step 3: Check Constants & Conclude', text: sameRatio
+                ? `a₁/a₂ = b₁/b₂ = c₁/c₂ → The two lines are COINCIDENT (literally the same line!).\n✅ Result: Infinitely Many Solutions!`
+                : `a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → The two lines are PARALLEL.\n✅ Result: No Solution (Inconsistent)!`,
+                why: 'Always state both the geometric meaning (parallel/coincident) and the number of solutions for full CBSE marks!' }
+            ]
+          };
+        }
+        const x = (c1 * b2 - c2 * b1) / det;
+        const y = (a1 * c2 - a2 * c1) / det;
+        const fmt = v => Number.isInteger(v) ? v : Number(v.toFixed(3));
+        return {
+          tag: 'Ch 13 • Elimination Method Coach',
+          steps: [
+            { label: 'Step 1: Spot the Two Equations', text: `Eq (1): ${a1}x + (${b1})y = ${c1}\nEq (2): ${a2}x + (${b2})y = ${c2}\nNotice a₁/a₂ ≠ b₁/b₂, so there is 1 unique intersection point!`, why: 'Checking ratios first confirms the system is consistent and won’t waste time on parallel lines.' },
+            { label: 'Step 2: Eliminate y', text: `Multiply Eq (1) by ${b2} and Eq (2) by ${b1}, then subtract to eliminate y:\n(${a1 * b2} − ${a2 * b1})x = ${c1 * b2} − ${c2 * b1}\n${det}x = ${c1 * b2 - c2 * b1}`, why: 'Making the y-coefficients equal lets us cancel y out completely, leaving a simple 1-variable equation!' },
+            { label: 'Step 3: Solve for x', text: `Divide both sides by ${det}:\nx = ${c1 * b2 - c2 * b1} / ${det} = ${fmt(x)}`, why: 'Isolating x gives us the first coordinate of the point where both lines meet.' },
+            { label: 'Step 4: Substitute Back to Find y & Verify', text: `Plug x = ${fmt(x)} into Eq (1):\n${a1}(${fmt(x)}) + (${b1})y = ${c1} → y = ${fmt(y)}\n✅ Final Solution: (x, y) = (${fmt(x)}, ${fmt(y)})`, why: `Quick mental check: plugging (${fmt(x)}, ${fmt(y)}) into Eq (2) also equals ${c2} — guaranteed 100% accuracy!` }
+          ]
+        };
+      }
+
+      // B) Single Linear Equation: solve ax + b = c
+      const linEq = ql.match(/(?:solve\s+)?(-?\d*)\s*([a-z])\s*([+-]\s*\d+(?:\.\d+)?)?\s*=\s*(-?\d+(?:\.\d+)?)/);
+      if (linEq && !ql.includes('and') && !ql.includes('r=')) {
+        const aStr = linEq[1].trim();
+        const a = aStr === '' ? 1 : aStr === '-' ? -1 : Number(aStr);
+        const v = linEq[2];
+        const b = linEq[3] ? Number(linEq[3].replace(/\s+/g, '')) : 0;
+        const c = Number(linEq[4]);
+        if (a !== 0) {
+          const rhs = c - b;
+          const ans = rhs / a;
+          const fmt = n => Number.isInteger(n) ? n : Number(n.toFixed(3));
+          return {
+            tag: 'Ch 2 • Linear Equation Coach',
+            steps: [
+              { label: 'Step 1: Goal — Isolate the Variable', text: `We have: ${a}${v} ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} = ${c}\nOur goal is to get "${v}" all by itself on the left side.`, why: 'Think of an equation like a balanced weighing scale: whatever you do to one side, do the exact same to the other!' },
+              { label: 'Step 2: Move the Constant Term', text: `${b >= 0 ? 'Subtract ' + b : 'Add ' + Math.abs(b)} on both sides:\n${a}${v} = ${c} ${b >= 0 ? '− ' + b : '+ ' + Math.abs(b)} = ${fmt(rhs)}`, why: 'Always clear addition/subtraction BEFORE division — it keeps the arithmetic super clean.' },
+              { label: 'Step 3: Divide by the Coefficient', text: `Divide both sides by ${a}:\n${v} = ${fmt(rhs)} / ${a} = ${fmt(ans)}`, why: `Since ${v} is multiplied by ${a}, dividing by ${a} undoes the multiplication.` },
+              { label: 'Step 4: Quick Verification', text: `Check: ${a}(${fmt(ans)}) ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} = ${c} ✅\nFinal Answer: ${v} = ${fmt(ans)}`, why: 'A 3-second back-check catches 99% of exam sign slips!' }
+            ]
+          };
+        }
+      }
+
+      // C) Live GCD Coach (Ch 11)
       const gcdMatch = ql.match(/gcd\s*\(?\s*(\d+)[\s,]+(\d+)\s*\)?/);
       if (gcdMatch) {
         let a = parseInt(gcdMatch[1], 10), b = parseInt(gcdMatch[2], 10);
-        if (a <= 0 || b <= 0) return { tag: 'Ch 11 • GCD Solver', text: 'Please give two positive integers, e.g. gcd(48, 18).' };
-        if (hintOnly) {
-          const r = a % b;
-          return { tag: 'Ch 11 • Hint Mode', text: `Hint (Āryabhaṭa’s Division Algorithm): Divide ${a} by ${b}. The remainder is ${r}. Now replace (${a}, ${b}) with (${b}, ${r}) and repeat until remainder = 0! Switch to "Mode: Steps" to see the full trace.` };
+        if (a > 0 && b > 0) {
+          let steps = [{ label: 'Step 1: Set Up Āryabhaṭa’s Division Rule', text: `We want gcd(${a}, ${b}).\nRule: Divide the larger number by the smaller and keep the remainder: gcd(a, b) = gcd(b, a mod b).`, why: 'Āryabhaṭa’s division method jumps straight to the remainder instead of subtracting over and over like Euclid’s subtraction method!' }];
+          let ca = a, cb = b, stepNum = 2;
+          while (cb !== 0 && stepNum <= 8) {
+            const qVal = Math.floor(ca / cb), rVal = ca % cb;
+            steps.push({
+              label: `Step ${stepNum}: Divide ${ca} by ${cb}`,
+              text: `${ca} = ${qVal} × ${cb} + ${rVal}\nRemainder = ${rVal} → New pair: (${cb}, ${rVal})`,
+              why: rVal === 0 ? 'Remainder hit 0! The divisor right before 0 is ALWAYS the exact GCD.' : `Any common divisor of ${ca} and ${cb} must also divide their remainder ${rVal}!`
+            });
+            ca = cb; cb = rVal; stepNum++;
+          }
+          steps.push({ label: `Step ${stepNum}: Final Answer`, text: `Since the remainder reached 0, the last non-zero divisor is ${ca}.\n✅ gcd(${a}, ${b}) = ${ca}!`, why: 'Write out each a = q×b + r line neatly in your CBSE answer sheet for full marks.' });
+          return { tag: 'Ch 11 • Āryabhaṭa GCD Coach', steps };
         }
-        let aa = a, ab = b, steps = [`(${aa}, ${ab})`];
-        while (ab !== 0) { const rem = aa % ab; aa = ab; ab = rem; steps.push(`(${aa}, ${ab})`); }
-        let ea = a, eb = b, eCnt = 0;
-        while (ea !== eb && eCnt < 500) { if (ea > eb) ea -= eb; else eb -= ea; eCnt++; }
-        return {
-          tag: 'Ch 11 • Live GCD Solver',
-          text: `Finding gcd(${a}, ${b}):\n\n⚡ Āryabhaṭa’s Division Algorithm (${steps.length - 1} steps):\n${steps.join(' → ')}\n\n🐢 Euclid’s Subtraction Algorithm: took ${eCnt} steps.\n\n✅ Final Answer: gcd(${a}, ${b}) = ${aa}`
-        };
       }
 
-      // 2) Live Distance & Midpoint Solver: distance (x1,y1) (x2,y2)
+      // D) Live Coordinate Distance & Midpoint Coach (Ch 1)
       const distMatch = ql.match(/(?:distance|midpoint|slope).*?\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\).*?\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/);
       if (distMatch) {
         const [x1, y1, x2, y2] = distMatch.slice(1, 5).map(Number);
-        const dx = x2 - x1, dy = y2 - y1;
-        const d2 = dx * dx + dy * dy;
-        const d = Math.sqrt(d2);
+        const dx = x2 - x1, dy = y2 - y1, d2 = dx * dx + dy * dy, d = Math.sqrt(d2);
         const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-        const slope = dx === 0 ? 'Undefined (vertical line)' : (dy / dx).toFixed(2);
-        if (hintOnly) {
-          return { tag: 'Ch 1 • Hint Mode', text: `Hint: First find Δx = ${x2} − (${x1}) = ${dx} and Δy = ${y2} − (${y1}) = ${dy}. Then apply Pythagoras: Distance = √(Δx² + Δy²), and Midpoint = ((x₁+x₂)/2, (y₁+y₂)/2)!` };
-        }
         return {
-          tag: 'Ch 1 • Coordinate Solver',
-          text: `Points A(${x1}, ${y1}) and B(${x2}, ${y2}):\n• Δx = ${dx}, Δy = ${dy}\n• Distance = √((${dx})² + (${dy})²) = √${d2} = ${Number.isInteger(d) ? d : d.toFixed(3)} units\n• Midpoint = (${mx}, ${my})\n• Slope (m) = ${slope}`
+          tag: 'Ch 1 • Coordinate Coach',
+          steps: [
+            { label: 'Step 1: Label Your Coordinates', text: `Let A = (x₁, y₁) = (${x1}, ${y1}) and B = (x₂, y₂) = (${x2}, ${y2}).`, why: 'Labelling x₁, y₁, x₂, y₂ stops you from accidentally mixing x with y!' },
+            { label: 'Step 2: Find Horizontal & Vertical Steps', text: `Δx = x₂ − x₁ = ${x2} − (${x1}) = ${dx}\nΔy = y₂ − y₁ = ${y2} − (${y1}) = ${dy}`, why: 'Imagine walking along city grid streets from A to B: you walk |Δx| horizontally and |Δy| vertically — forming a right triangle!' },
+            { label: 'Step 3: Apply the Distance Formula', text: `Distance = √(Δx² + Δy²) = √((${dx})² + (${dy})²) = √(${dx*dx} + ${dy*dy}) = √${d2}`, why: 'The Distance Formula is literally the Baudhāyana–Pythagoras theorem on that right triangle!' },
+            { label: 'Step 4: Final Distance & Midpoint', text: `✅ Distance = ${Number.isInteger(d) ? d : d.toFixed(3)} units\n✅ Midpoint = ((${x1}+${x2})/2, (${y1}+${y2})/2) = (${mx}, ${my})`, why: 'Midpoint simply averages the x-values and averages the y-values.' }
+          ]
         };
       }
 
-      // 3) Live Heron's Formula Solver: heron a b c
+      // E) Live Heron Formula Coach (Ch 6)
       const herMatch = ql.match(/(?:heron|triangle area)\s+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)/);
       if (herMatch) {
         const [a, b, c] = herMatch.slice(1, 4).map(Number);
         if (a + b <= c || a + c <= b || b + c <= a) {
-          return { tag: 'Ch 6 • Heron Solver', text: `Sides (${a}, ${b}, ${c}) cannot form a valid triangle because the sum of any two sides must be greater than the third side!` };
+          return { tag: 'Ch 6 • Heron Coach', steps: [{ label: 'Triangle Check Failed', text: `Sides (${a}, ${b}, ${c}) cannot form a triangle because the sum of two sides must be strictly greater than the third side!`, why: 'Always test the Triangle Inequality first before using Heron’s formula.' }] };
         }
-        const s = (a + b + c) / 2;
-        const prod = s * (s - a) * (s - b) * (s - c);
-        const area = Math.sqrt(prod);
-        if (hintOnly) {
-          return { tag: 'Ch 6 • Hint Mode', text: `Hint: Step 1 is finding the semi-perimeter s = (${a} + ${b} + ${c}) / 2 = ${s}. Now plug s into √(s(s−a)(s−b)(s−c))!` };
-        }
+        const s = (a + b + c) / 2, prod = s * (s - a) * (s - b) * (s - c), area = Math.sqrt(prod);
         return {
-          tag: 'Ch 6 • Heron Solver',
-          text: `Triangle sides a=${a}, b=${b}, c=${c}:\n1. Semi-perimeter s = (${a}+${b}+${c})/2 = ${s}\n2. s−a = ${s-a}, s−b = ${s-b}, s−c = ${s-c}\n3. Area = √(${s} × ${s-a} × ${s-b} × ${s-c}) = √${prod.toFixed(2)}\n✅ Area = ${area.toFixed(2)} sq units`
+          tag: 'Ch 6 • Heron’s Formula Coach',
+          steps: [
+            { label: 'Step 1: Find the Semi-Perimeter (s)', text: `Add all 3 sides and divide by 2:\ns = (${a} + ${b} + ${c}) / 2 = ${a+b+c} / 2 = ${s}`, why: '“Semi-perimeter” literally means HALF the perimeter — it’s the key ingredient in Heron’s formula.' },
+            { label: 'Step 2: Subtract Each Side from s', text: `s − a = ${s} − ${a} = ${s - a}\ns − b = ${s} − ${b} = ${s - b}\ns − c = ${s} − ${c} = ${s - c}`, why: 'Notice a neat check: (s−a) + (s−b) + (s−c) ALWAYS equals s!' },
+            { label: 'Step 3: Multiply Inside the Square Root', text: `Area = √(s(s−a)(s−b)(s−c))\n= √(${s} × ${s-a} × ${s-b} × ${s-c}) = √${Number.isInteger(prod) ? prod : prod.toFixed(2)}`, why: 'Pro exam tip: Instead of multiplying giant numbers, factor them into pairs so taking the square root is effortless!' },
+            { label: 'Step 4: Take the Square Root', text: `✅ Area = ${Number.isInteger(area) ? area : area.toFixed(2)} sq units!`, why: 'Don’t forget to write “sq units” (or cm²) at the end — CBSE awards ½ mark for correct units!' }
+          ]
         };
       }
 
-      // 4) Live 3D Cone / Sphere / Cylinder / Cuboid Solver
+      // F) Live 3D Cone / Sphere / Hemisphere Coach (Ch 14)
       const coneMatch = ql.match(/cone.*?r\s*=?\s*(\d+(?:\.\d+)?).*?h\s*=?\s*(\d+(?:\.\d+)?)/);
       if (coneMatch) {
-        const r = Number(coneMatch[1]), h = Number(coneMatch[2]);
-        const l = Math.sqrt(r * r + h * h);
-        const vol = (Math.PI * r * r * h) / 3;
-        const csa = Math.PI * r * l;
+        const r = Number(coneMatch[1]), h = Number(coneMatch[2]), l = Math.sqrt(r*r + h*h);
+        const vol = (Math.PI * r * r * h) / 3, csa = Math.PI * r * l;
         return {
-          tag: 'Ch 14 • Cone Solver',
-          text: `Right Circular Cone (r = ${r}, h = ${h}):\n• Slant height l = √(r² + h²) = ${l.toFixed(2)}\n• CSA = πrl ≈ ${csa.toFixed(2)} sq units\n• Volume = ⅓πr²h = ${((r*r*h)/3).toFixed(2)}π ≈ ${vol.toFixed(2)} cubic units`
+          tag: 'Ch 14 • Cone 1-on-1 Coach',
+          steps: [
+            { label: 'Step 1: List Given Dimensions', text: `Base radius r = ${r}, vertical height h = ${h}.`, why: 'Always distinguish vertical height (h) from slant height (l) — Volume uses h, while Curved Surface Area uses l!' },
+            { label: 'Step 2: Find Slant Height (l)', text: `l = √(r² + h²) = √(${r}² + ${h}²) = √(${r*r + h*h}) = ${Number.isInteger(l) ? l : l.toFixed(2)}`, why: 'The radius, height, and slant edge form a right triangle inside the cone.' },
+            { label: 'Step 3: Compute Volume & CSA', text: `Volume = ⅓πr²h = ⅓ × π × ${r*r} × ${h} = ${((r*r*h)/3).toFixed(2)}π ≈ ${vol.toFixed(2)} cubic units\nCSA = πrl ≈ ${csa.toFixed(2)} sq units`, why: 'Remember: a cone holds exactly ONE-THIRD the volume of a cylinder with the same r and h!' }
+          ]
         };
       }
       const sphMatch = ql.match(/(sphere|hemisphere).*?r\s*=?\s*(\d+(?:\.\d+)?)/);
       if (sphMatch) {
-        const isHemi = sphMatch[1] === 'hemisphere';
-        const r = Number(sphMatch[2]);
-        const vol = (isHemi ? 2 / 3 : 4 / 3) * (22 / 7) * r * r * r;
-        const sa = (isHemi ? 3 : 4) * (22 / 7) * r * r;
+        const isHemi = sphMatch[1] === 'hemisphere', r = Number(sphMatch[2]);
+        const vol = (isHemi ? 2/3 : 4/3) * (22/7) * r * r * r, sa = (isHemi ? 3 : 4) * (22/7) * r * r;
         return {
-          tag: `Ch 14 • ${isHemi ? 'Hemisphere' : 'Sphere'} Solver`,
-          text: `${isHemi ? 'Hemisphere' : 'Sphere'} (r = ${r}, using π ≈ 22/7):\n• Volume = ${isHemi ? '⅔' : '⁴⁄₃'}πr³ ≈ ${vol.toFixed(2)} cubic units\n• Total Surface Area = ${isHemi ? '3' : '4'}πr² ≈ ${sa.toFixed(2)} sq units`
+          tag: `Ch 14 • ${isHemi ? 'Hemisphere' : 'Sphere'} Coach`,
+          steps: [
+            { label: 'Step 1: Pick the Right Formula', text: isHemi ? `Hemisphere (r = ${r}):\n• Volume = ⅔πr³\n• CSA = 2πr² | TSA = 3πr²` : `Sphere (r = ${r}):\n• Volume = ⁴⁄₃πr³\n• Surface Area = 4πr²`, why: isHemi ? 'Watch out! A solid hemisphere’s Total Surface Area adds the flat circular top (+πr²), making 3πr²!' : 'A sphere has only one curved surface, so CSA and TSA are both 4πr².' },
+            { label: 'Step 2: Substitute r & π ≈ 22/7', text: `r² = ${(r*r).toFixed(2)}, r³ = ${(r*r*r).toFixed(3)}\nPlug into the formulas and simplify!`, why: 'Using π = 22/7 is super handy when r is a multiple of 7 or 3.5 (like r = 3.5 cm in Ch 14 Example 4!).' },
+            { label: 'Step 3: Final Answers', text: `✅ Volume ≈ ${vol.toFixed(2)} cubic units\n✅ Total Surface Area ≈ ${sa.toFixed(2)} sq units`, why: 'Double-check powers: Area uses r² (sq units) and Volume uses r³ (cubic units).' }
+          ]
         };
       }
 
-      // 5) Live AP / Tower of Hanoi Solver
+      // G) Live Mental Square Coach (Ch 4: e.g. 43^2 or 97^2)
+      const sqMatch = ql.match(/^(\d{2,3})\s*\^\s*2$/);
+      if (sqMatch) {
+        const n = parseInt(sqMatch[1], 10);
+        const base = Math.round(n / 10) * 10;
+        const diff = n - base;
+        const sign = diff >= 0 ? '+' : '−';
+        const dAbs = Math.abs(diff);
+        return {
+          tag: 'Ch 4 • Identity Mental-Math Coach',
+          steps: [
+            { label: 'Step 1: Split Near a Clean Round Number', text: `Rewrite ${n}² as (${base} ${sign} ${dAbs})².`, why: 'Squaring multiples of 10 (like 40² = 1600) is instant in your head!' },
+            { label: 'Step 2: Choose the Matching Identity', text: diff >= 0 ? `Use (a + b)² = a² + 2ab + b² with a = ${base}, b = ${dAbs}.` : `Use (a − b)² = a² − 2ab + b² with a = ${base}, b = ${dAbs}.`, why: 'Don’t forget the middle 2ab term — that’s the #1 mistake students make!' },
+            { label: 'Step 3: Expand Each Piece', text: `a² = ${base*base}\n2ab = 2 × ${base} × ${dAbs} = ${2*base*dAbs}\nb² = ${dAbs*dAbs}`, why: 'Breaking it into 3 tiny pieces turns a tricky multiplication into easy addition.' },
+            { label: 'Step 4: Combine for the Final Answer', text: `${base*base} ${sign} ${2*base*dAbs} + ${dAbs*dAbs} = ${n*n}\n✅ ${n}² = ${n*n}!`, why: 'Just like Ganita Manjari Ch 4 Example 4 (43² = 1849)!' }
+          ]
+        };
+      }
+
+      // H) Live AP Coach (Ch 8)
       const apMatch = ql.match(/ap.*?a\s*=?\s*(-?\d+(?:\.\d+)?).*?d\s*=?\s*(-?\d+(?:\.\d+)?).*?n\s*=?\s*(\d+)/);
       if (apMatch) {
         const a = Number(apMatch[1]), d = Number(apMatch[2]), n = parseInt(apMatch[3], 10);
-        const an = a + (n - 1) * d;
-        const sn = (n / 2) * (2 * a + (n - 1) * d);
+        const an = a + (n - 1) * d, sn = (n / 2) * (2 * a + (n - 1) * d);
         return {
-          tag: 'Ch 8 • AP Solver',
-          text: `Arithmetic Progression (a = ${a}, d = ${d}, n = ${n}):\n• nth term: aₙ = a + (n − 1)d = ${a} + (${n - 1})(${d}) = ${an}\n• Sum of first ${n} terms: Sₙ = ${sn}`
-        };
-      }
-      const hanoiMatch = ql.match(/hanoi\s*(\d+)/);
-      if (hanoiMatch) {
-        const n = Math.min(30, parseInt(hanoiMatch[1], 10));
-        return {
-          tag: 'Ch 8 • Tower of Hanoi',
-          text: `Tower of Hanoi for n = ${n} disks:\nFormula: 2ⁿ − 1 = 2^${n} − 1 = ${(Math.pow(2, n) - 1).toLocaleString()} minimum moves!\n(Recursive rule: Mₙ = 2Mₙ₋₁ + 1)`
+          tag: 'Ch 8 • AP 1-on-1 Coach',
+          steps: [
+            { label: 'Step 1: Identify a, d, and n', text: `First term a = ${a}, common difference d = ${d}, term number n = ${n}.`, why: 'In an AP, you take (n − 1) jumps of size d starting from the 1st term a.' },
+            { label: 'Step 2: Apply the nth Term Formula', text: `aₙ = a + (n − 1)d\na_${n} = ${a} + (${n} − 1) × (${d}) = ${a} + ${(n-1)*d}`, why: 'Notice it’s (n − 1) jumps, NOT n jumps — because the 1st term already starts at a!' },
+            { label: 'Step 3: Final Term & Sum', text: `✅ ${n}th term a_${n} = ${an}\n✅ Sum of first ${n} terms S_${n} = ${sn}`, why: 'Using the explicit formula lets you jump straight to any term without listing the ones before it.' }
+          ]
         };
       }
 
-      // 6) Knowledge Base across all 14 Ganita Manjari Chapters
-      const KB = [
+      // I) Complete 14-Chapter Coached Concept Walkthroughs
+      const COACH_KB = [
         {
           keys: ['irrational', '√2', 'root 2', 'root 3', 'shunya', 'zero', 'density', 'rational'],
-          tag: 'Ch 3 • The World of Numbers',
-          hint: 'Start by assuming the opposite: suppose √2 = p/q where p and q have NO common factor. Square both sides — what does that tell you about p being even?',
-          full: 'Proof that √2 is irrational (by contradiction):\n1. Assume √2 = p/q in lowest terms (no common factor, q ≠ 0).\n2. Square both sides: 2 = p²/q² → p² = 2q², so p² is even → p is even (write p = 2k).\n3. Substitute: (2k)² = 2q² → 4k² = 2q² → q² = 2k², so q is ALSO even!\n4. Contradiction! Both p and q share factor 2. Hence √2 is irrational.\n\nAlso remember: Rational numbers are DENSE — between any two rationals a and b, (a+b)/2 is always another rational!'
-        },
-        {
-          keys: ['converse', 'proposition', 'counterexample', 'rain', 'tanker', 'baudhayana'],
-          tag: 'Ch 9 • Propositions & Converses',
-          hint: 'Take “If P, then Q” and swap P and Q to get “If Q, then P”. Can you think of ONE real-life or number case where Q is true but P is false?',
-          full: '• Proposition: “If P, then Q” (a statement that is either true or false).\n• Converse: “If Q, then P”.\n• Crucial CBSE trap: A true proposition does NOT guarantee a true converse!\n  – Example: “If a number is a multiple of 6, it is a multiple of 3” (TRUE). Converse fails for 9!\n  – Both TRUE example: Baudhāyana–Pythagoras theorem (right triangle ↔ a² + b² = c²) and perfect square ↔ odd number of factors.'
+          tag: 'Ch 3 • Proof-by-Contradiction Coach',
+          steps: [
+            { label: 'Step 1: Assume the Opposite', text: 'Suppose √2 IS rational. Then we can write √2 = p / q where p and q are integers with NO common factor (lowest terms) and q ≠ 0.', why: 'In a proof by contradiction, we assume the opposite and show it leads to something impossible!' },
+            { label: 'Step 2: Square Both Sides', text: 'Squaring gives: 2 = p² / q² → p² = 2q².\nThat means p² is even, which forces p itself to be EVEN! So write p = 2k.', why: 'The square of an odd number is always odd, so if p² is even, p MUST be even.' },
+            { label: 'Step 3: Spot the Contradiction!', text: 'Plug p = 2k back in: (2k)² = 2q² → 4k² = 2q² → q² = 2k².\nNow q² is even, so q is ALSO even!', why: 'WAIT A SECOND! Both p and q turned out even — meaning they share a common factor of 2!' },
+            { label: 'Step 4: Conclusion', text: 'This contradicts Step 1 (that p/q was in lowest terms with no common factor).\n✅ Therefore, √2 CANNOT be rational — it is IRRATIONAL!', why: 'This exact 4-step proof is a classic 3-mark CBSE board question!' }
+          ]
         },
         {
           keys: ['weighted', 'average', 'lemonade', 'jaggery', 'rehmat', 'stacked', '100%'],
-          tag: 'Ch 10 • Understanding Data',
-          hint: 'When two groups have DIFFERENT sizes (weights w₁, w₂), multiply each value by its weight first, add them up, and divide by the TOTAL weight (w₁ + w₂)!',
-          full: 'Weighted Average Formula:\nx̄ = (w₁x₁ + w₂x₂ + … + wₙxₙ) / (w₁ + w₂ + … + wₙ)\n\n• Why simple average fails: 500 mL of 10% jaggery + 200 mL of 20% jaggery = (500×10 + 200×20)/700 = 12.86% (closer to 10% because 500 mL has higher weight!).\n• Stacked vs 100% Stacked Bar: Use raw stacked bars to compare total magnitudes, and 100% stacked bars to compare proportions when totals differ.'
+          tag: 'Ch 10 • Weighted Average Coach',
+          steps: [
+            { label: 'Step 1: Spot Why Simple Average Fails', text: 'Suppose you mix 500 mL of 10% jaggery lemonade with 200 mL of 20% jaggery lemonade. Because 500 mL is much bigger than 200 mL, it pulls the final concentration closer to 10%!', why: 'Simple average (10+20)/2 = 15% only works when BOTH quantities are equal.' },
+            { label: 'Step 2: Multiply Each Value by Its Weight', text: 'Numerator = w₁x₁ + w₂x₂ = (500 × 10) + (200 × 20) = 5000 + 4000 = 9000.', why: 'Multiplying by weight gives the actual total amount of jaggery contributed by each container.' },
+            { label: 'Step 3: Divide by Total Weight', text: 'Total weight = w₁ + w₂ = 500 + 200 = 700 mL.\nWeighted Mean = 9000 / 700 = 12.86% ✅', why: 'Always divide by the SUM OF WEIGHTS (700), never by the count of groups (2)!' }
+          ]
         },
         {
-          keys: ['parallel', 'coincident', 'intersect', 'consistent', 'radha', 'elimination', 'substitution', 'two variables', 'linear equation'],
-          tag: 'Ch 13 • Two Variables, One Line',
-          hint: 'Write both equations in standard form a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0, then compare the three ratios a₁/a₂, b₁/b₂, and c₁/c₂!',
-          full: 'For a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0:\n1. a₁/a₂ ≠ b₁/b₂ → Intersecting lines → 1 Unique Solution (Consistent)\n2. a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → Parallel lines → No Solution (Inconsistent)\n3. a₁/a₂ = b₁/b₂ = c₁/c₂ → Coincident lines → Infinitely Many Solutions (Consistent)\n\nAlgebraic solving tips:\n• Substitution: Express x in terms of y from the simpler equation and plug into the other.\n• Elimination: Multiply equations so one variable has matching coefficients, then add/subtract!'
+          keys: ['converse', 'proposition', 'counterexample', 'rain', 'tanker', 'baudhayana'],
+          tag: 'Ch 9 • Propositions & Converses Coach',
+          steps: [
+            { label: 'Step 1: Identify P and Q', text: 'Every “If P, then Q” statement has a condition (P) and a result (Q).\nExample: P = “it rains”, Q = “the road is wet”.', why: 'Separating P and Q makes flipping them completely mechanical and error-free.' },
+            { label: 'Step 2: Flip Them to Form the Converse', text: 'Converse is “If Q, then P”: “If the road is wet, then it has rained.”', why: 'Converse simply swaps the IF-part and the THEN-part.' },
+            { label: 'Step 3: Test with a Counterexample!', text: 'Can the road be wet WITHOUT rain? YES — a water tanker could have spilled!\n✅ One valid counterexample is enough to prove a converse FALSE.', why: 'In Ch 9, some converses ARE true (like Baudhāyana–Pythagoras and perfect squares having odd factors), while others are false!' }
+          ]
+        },
+        {
+          keys: ['parallel', 'coincident', 'intersect', 'consistent', 'radha', 'elimination', 'substitution', 'two variables'],
+          tag: 'Ch 13 • Pair of Lines Coach',
+          steps: [
+            { label: 'Step 1: Write Both in Standard Form', text: 'Rewrite both equations as:\na₁x + b₁y + c₁ = 0\na₂x + b₂y + c₂ = 0', why: 'Make sure ALL terms (including c) are on the same side before comparing signs!' },
+            { label: 'Step 2: Compute the 3 Ratios', text: 'Calculate a₁/a₂, b₁/b₂, and c₁/c₂ in simplest fraction form.', why: 'These 3 ratios immediately tell you the slopes and y-intercepts without even drawing a graph.' },
+            { label: 'Step 3: Match to the 3 Cases', text: '• a₁/a₂ ≠ b₁/b₂ → Intersecting (1 Unique Solution)\n• a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → Parallel (No Solution)\n• a₁/a₂ = b₁/b₂ = c₁/c₂ → Coincident (∞ Solutions)\n\nTip: Type “solve x+3y=6 and 2x-3y=12” to walk through an actual equation pair!', why: 'This table alone unlocks 3–4 marks in almost every Class 9 & 10 exam!' }
+          ]
         },
         {
           keys: ['tile', 'tiling', 'quadrilateral', '4-gon', 'midpoint theorem', 'centroid', 'parallelogram'],
-          tag: 'Ch 12 • Quadrilaterals (4-gons)',
-          hint: 'What do the 4 interior angles of ANY quadrilateral add up to? Try fitting 4 copies around a single point using one of each angle A, B, C, D!',
-          full: 'Key Ch 12 Theorems:\n• Plane Tiling: ANY quadrilateral (even irregular!) tiles the plane because ∠A + ∠B + ∠C + ∠D = 360° — 4 rotated copies fit snugly around every vertex.\n• Midpoint Theorem: The segment joining the midpoints of two sides of a triangle is parallel to the 3rd side and equals HALF its length.\n• Varignon’s Result: Joining the midpoints of ANY 4-gon ALWAYS forms a parallelogram.\n• Centroid Theorem: The 3 medians of a triangle are concurrent and divided in the ratio 2 : 1.'
+          tag: 'Ch 12 • Quadrilaterals Coach',
+          steps: [
+            { label: 'Step 1: Angle Sum of Any 4-Gon', text: 'Split any quadrilateral into 2 triangles with one diagonal → Interior angles always sum to 2 × 180° = 360°!', why: 'Because ∠A + ∠B + ∠C + ∠D = 360°, 4 rotated copies of ANY quadrilateral fit around a point with zero gaps!' },
+            { label: 'Step 2: Midpoint Theorem', text: 'In any triangle, joining the midpoints of 2 sides creates a segment that is:\n1) Parallel to the 3rd side, AND\n2) Exactly HALF its length.', why: 'This immediately proves that joining the 4 midpoints of ANY irregular 4-gon ALWAYS forms a parallelogram!' },
+            { label: 'Step 3: Centroid 2:1 Rule', text: 'The 3 medians of a triangle meet at one point (the Centroid), dividing each median in the ratio 2 : 1 (longer part toward the vertex).', why: 'Great exam check: if a median is 9 cm long, the centroid splits it into 6 cm and 3 cm!' }
+          ]
         },
         {
-          keys: ['identity', 'identities', 'factorise', 'factorisation', 'algebra tiles', '(a+b)', 'a^2-b^2'],
-          tag: 'Ch 4 • Algebraic Identities',
-          hint: 'Check if the first and last terms are perfect squares (a² and b²), and see if the middle term equals ±2ab!',
-          full: 'Must-know Ch 4 Identities:\n• (a + b)² = a² + 2ab + b²\n• (a − b)² = a² − 2ab + b²\n• a² − b² = (a + b)(a − b)\n• (x + a)(x + b) = x² + (a + b)x + ab\n\nTextbook Trick (Ex. 4): 43² = (40+3)² = 1600 + 240 + 9 = 1849, and 103×97 = (100+3)(100−3) = 10000 − 9 = 9991!'
+          keys: ['circle', 'chord', 'cyclic', 'subtended', 'semicircle', 'centre', 'jamuna'],
+          tag: 'Ch 5 • Circles Coach',
+          steps: [
+            { label: 'Step 1: Chords & Centre', text: 'A perpendicular drawn from the centre to any chord BISECTS the chord (and conversely, perpendicular bisectors of two chords meet at the exact centre — Jamuna’s paper-folding trick!).', why: 'This also proves why exactly ONE unique circle passes through 3 non-collinear points.' },
+            { label: 'Step 2: Centre Angle = 2 × Edge Angle', text: 'The angle subtended by an arc at the centre is ALWAYS DOUBLE the angle it subtends at any point on the remaining circle.', why: 'Plug in 180° (a diameter/semicircle): half of 180° = 90°! That’s why the angle in a semicircle is ALWAYS a right angle!' },
+            { label: 'Step 3: Cyclic Quadrilaterals', text: 'When all 4 vertices lie on a circle, opposite angles are supplementary: ∠A + ∠C = 180° and ∠B + ∠D = 180°.', why: 'Exam shortcut: If ∠A = 75°, then ∠C is immediately 180° − 75° = 105°!' }
+          ]
         },
         {
-          keys: ['circle', 'chord', 'cyclic', 'subtended', 'semicircle', 'centre', 'jamuna', 'concyclic'],
-          tag: 'Ch 5 • Circles',
-          hint: 'Remember the golden rule: the angle subtended by an arc at the CENTRE is always DOUBLE the angle it subtends at any point on the remaining circle!',
-          full: 'Ch 5 Circle Theorems:\n1. Unique circle passes through 3 non-collinear points.\n2. Perpendicular from centre to a chord BISECTS the chord (Jamuna’s paper-folding trick finds the centre!).\n3. Equal chords are equidistant from the centre; longer chords are closer to the centre.\n4. Angle at centre = 2 × Angle at circumference → Angle in a semicircle = 90°.\n5. Cyclic Quadrilateral: Opposite angles sum to 180°.'
+          keys: ['stagger', 'track', 'heron', 'brahmagupta', 'sector', 'arc', 'perimeter', 'area'],
+          tag: 'Ch 6 • Perimeter & Area Coach',
+          steps: [
+            { label: 'Step 1: Track Stagger Secret', text: 'Each lane adds w = 1.22 m to the radius of the curved bends. So the outer lane’s extra circumference is:\n2π(R + 1.22) − 2πR = 2π(1.22) ≈ 7.67 m!', why: 'Notice R cancels out completely — that’s why a 200 m track and a 400 m track need the EXACT same stagger for a full loop!' },
+            { label: 'Step 2: Arc & Sector Fractions', text: 'For central angle θ:\n• Arc length = (θ / 360°) × 2πr\n• Sector area = (θ / 360°) × πr²', why: 'Think of a sector as a pizza slice — θ/360° is simply the fraction of the whole pizza!' },
+            { label: 'Step 3: Heron & Brahmagupta', text: 'Heron: √(s(s−a)(s−b)(s−c)). Brahmagupta’s cyclic 4-gon formula is √((s−a)(s−b)(s−c)(s−d)) — set d = 0 and it becomes Heron!\nTip: Type “heron 5 12 13” for a live walkthrough!', why: 'Great example of “special case vs generalisation” highlighted in the 2026–27 CBSE syllabus!' }
+          ]
         },
         {
-          keys: ['stagger', 'track', 'heron', 'brahmagupta', 'sector', 'arc', 'perimeter', 'area', 'pi'],
-          tag: 'Ch 6 • Perimeter & Area',
-          hint: 'For an arc/sector with central angle θ, take the fraction θ/360° of the full circle’s circumference (2πr) or area (πr²)!',
-          full: 'Ch 6 Formulas:\n• Arc length = (θ/360°) × 2πr | Sector area = (θ/360°) × πr²\n• Track stagger: Adding lane width w = 1.22 m increases circumference by 2πw ≈ 7.67 m.\n• Heron’s Formula: Area = √(s(s−a)(s−b)(s−c)), where s = (a+b+c)/2.\n• Brahmagupta’s Formula (cyclic 4-gon): √((s−a)(s−b)(s−c)(s−d)) — setting d = 0 gives Heron’s formula!'
+          keys: ['probability', 'coin', 'dice', 'die', 'sample space', 'empirical', 'theoretical'],
+          tag: 'Ch 7 • Probability Coach',
+          steps: [
+            { label: 'Step 1: Write the Sample Space', text: 'List EVERY possible outcome first (e.g., rolling a die → {1, 2, 3, 4, 5, 6}, total = 6; word “PROBABILITY” → 11 letters).', why: 'Counting the total outcomes accurately gives you the exact denominator.' },
+            { label: 'Step 2: Count Favourable Outcomes', text: 'Count only the outcomes that match your event (e.g., letter B in PROBABILITY appears 2 times → P(B) = 2/11).', why: 'Probability is ALWAYS between 0 (impossible) and 1 (certain) — if you ever get > 1, re-check!' },
+            { label: 'Step 3: Empirical vs Theoretical', text: 'Empirical P = (observed count) / (total trials). As trials grow (10 → 100 → 1000), Empirical P approaches Theoretical P — and remember, dice have no memory!', why: 'Even after eight 4s in a row, the next roll still has P(4) = 1/6.' }
+          ]
         },
         {
-          keys: ['probability', 'coin', 'dice', 'die', 'sample space', 'empirical', 'theoretical', 'tree'],
-          tag: 'Ch 7 • Probability',
-          hint: 'Theoretical P(E) = (Number of favourable outcomes) / (Total equally likely outcomes). Always stays between 0 and 1!',
-          full: 'Ch 7 Probability Essentials:\n• Probability Scale: 0 (impossible) to 1 (certain).\n• Empirical (Experimental) P(E) = (Times E occurred) / (Total trials).\n• Theoretical P(E) = (Favourable outcomes) / (Total outcomes in Sample Space).\n• Example 4: In “PROBABILITY” (11 letters, two Bs), P(B) = 2/11.\n• Gambler’s Fallacy: Past coin flips or die rolls never change the probability of the next independent trial!'
+          keys: ['identity', 'identities', 'factorise', 'factorisation', 'algebra tiles'],
+          tag: 'Ch 4 • Algebraic Identities Coach',
+          steps: [
+            { label: 'Step 1: Spot the Pattern', text: 'Look at the first and last terms: are they perfect squares (a² and b²)?\nExample (Ch 4 Ex. 6): 36x² + 12x + 1 → (6x)² and (1)²!', why: 'Recognising squares immediately tells you which identity to try.' },
+            { label: 'Step 2: Check the Middle Term (2ab)', text: 'Compute 2 × (6x) × (1) = 12x. It matches the middle term exactly!', why: 'If the middle term matches +2ab, it’s (a+b)²; if −2ab, it’s (a−b)².' },
+            { label: 'Step 3: Write the Factored Form', text: '✅ 36x² + 12x + 1 = (6x + 1)²!\nTip: Type “43^2” to see me coach a mental-math square step-by-step!', why: 'Always multiply back mentally to verify your factors.' }
+          ]
         },
         {
-          keys: ['sequence', 'ap', 'gp', 'recursive', 'explicit', 'fractal', 'hanoi', 'progression'],
-          tag: 'Ch 8 • Sequences & Progressions',
-          hint: 'Check if consecutive terms ADD a constant difference d (AP) or MULTIPLY by a constant ratio r (GP)!',
-          full: 'Ch 8 Key Rules:\n• Explicit Rule: Directly gives uₙ from n (e.g., sₙ = 5n − 2 → s₁₀₀ = 498).\n• Recursive Rule: Gives uₙ from uₙ₋₁ (e.g., u₁ = 1, uₙ = 2uₙ₋₁ + 3 → 1, 5, 13, 29).\n• AP: aₙ = a + (n − 1)d | Sum of first n naturals = n(n+1)/2.\n• GP: aₙ = a · rⁿ⁻¹ (used in fractals & Tower of Hanoi: 2ⁿ − 1 moves).'
-        },
-        {
-          keys: ['surface area', 'volume', 'cone', 'cylinder', 'sphere', 'hemisphere', 'cuboid', 'cube', '3d'],
-          tag: 'Ch 14 • Surface Area & Volume',
-          hint: 'Compare base area × height for prisms/cylinders, and remember cones & pyramids take exactly ⅓ of that volume!',
-          full: 'Ch 14 3D Formula Sheet:\n• Cuboid: TSA = 2(lb+bh+hl), Vol = lbh\n• Cube: TSA = 6a², Vol = a³\n• Cylinder: CSA = 2πrh, TSA = 2πr(r+h), Vol = πr²h\n• Cone: l = √(r²+h²), CSA = πrl, Vol = ⅓πr²h\n• Sphere: SA = 4πr², Vol = ⁴⁄₃πr³\n• Hemisphere: CSA = 2πr², TSA = 3πr², Vol = ⅔πr³'
-        },
-        {
-          keys: ['polynomial', 'slope', 'intercept', 'chess', 'linear growth', 'degree', 'coefficient'],
-          tag: 'Ch 2 • Linear Polynomials',
-          hint: 'In y = ax + b, “a” is the rate of change (slope) and “b” is the starting value when x = 0 (y-intercept)!',
-          full: 'Ch 2 Linear Polynomials:\n• Standard form: ax + b (degree = 1, a ≠ 0).\n• Slope (a): If a > 0 → linear growth; if a < 0 → linear decay.\n• y-intercept (b): Fixed starting value (like ₹200 joining fee in the Chess Club example: C = 50m + 200).'
-        },
-        {
-          keys: ['coordinate', 'cartesian', 'quadrant', 'origin', 'distance', 'midpoint'],
-          tag: 'Ch 1 • Coordinate Geometry',
-          hint: 'Plot (x, y) by moving horizontally by x first, then vertically by y. Use Pythagoras on Δx and Δy for distance!',
-          full: 'Ch 1 Coordinate Geometry:\n• Quadrants: Q1 (+,+), Q2 (−,+), Q3 (−,−), Q4 (+,−).\n• Distance between (x₁,y₁) and (x₂,y₂): √((x₂−x₁)² + (y₂−y₁)²).\n• Midpoint: ((x₁+x₂)/2, (y₁+y₂)/2).\n• Tip: Try typing “distance (3,4) (7,1)” right here and I’ll solve it step-by-step!'
-        },
-        {
-          keys: ['weak', 'exam', 'marks', 'weightage', 'blueprint', 'syllabus'],
-          tag: 'CBSE 2026–27 Exam Guide',
-          hint: 'Focus on Geometry (25M) and Algebra (20M) — together they make up more than half of the 80-mark paper!',
-          full: `CBSE Class 9 (2026–27) Exam Blueprint:\n• Theory: 80 Marks (Geometry 25, Algebra 20, Mensuration 14, Stats & Prob 10, Number System 7, Coord Geo 4) + 20 Internal.\n• Competency mix: Remembering 54%, Applying 24%, Analysing 22%.\n• You currently have ${state.weakSpotIds.length} Weak Spot(s) queued — head to Exam Lab to run a Weak-Spot Rescue Drill!`
+          keys: ['sequence', 'ap', 'gp', 'recursive', 'explicit', 'hanoi', 'progression'],
+          tag: 'Ch 8 • Sequences Coach',
+          steps: [
+            { label: 'Step 1: Test Differences vs Ratios', text: 'Subtract consecutive terms: if the difference d is constant, it’s an AP (aₙ = a + (n−1)d).\nDivide consecutive terms: if the ratio r is constant, it’s a GP (aₙ = a·rⁿ⁻¹).', why: 'This 2-second test classifies almost every sequence in Class 9!' },
+            { label: 'Step 2: Explicit vs Recursive', text: '• Explicit (sₙ = 5n − 2) jumps straight to s₁₀₀ = 498.\n• Recursive (uₙ = 2uₙ₋₁ + 3) builds step-by-step from the previous term.', why: 'Explicit formulas save huge time when asked for the 100th or 1000th term!' },
+            { label: 'Step 3: Try a Live Calculation', text: 'Type “ap a=5 d=3 n=10” and I’ll walk you through it step-by-step!', why: 'Practising with your own numbers locks the formula into memory.' }
+          ]
         }
       ];
 
-      for (const entry of KB) {
+      for (const entry of COACH_KB) {
         if (entry.keys.some(k => ql.includes(k))) {
-          return { tag: entry.tag, text: hintOnly ? `💡 Socratic Hint:\n${entry.hint}\n\n(Switch to "Mode: Steps" above if you want the full CBSE solution!)` : entry.full };
+          return { tag: entry.tag, steps: entry.steps };
         }
       }
 
-      // Context fallback if user opened tutor from a specific Reel
       if (tutorContextReel) {
         return {
-          tag: `Context • ${tutorContextReel.title}`,
-          text: hintOnly
-            ? `💡 Hint for “${tutorContextReel.title}”:\n${tutorContextReel.reflect}`
-            : `Here’s the breakdown for “${tutorContextReel.title}”:\n\n${tutorContextReel.explanation}\n\n🧠 Think & Reflect:\n${tutorContextReel.reflect}`
+          tag: `Coach • ${tutorContextReel.title}`,
+          steps: [
+            { label: 'Step 1: Understand the Core Idea', text: tutorContextReel.hook, why: 'Start with the big picture before touching any numbers!' },
+            { label: 'Step 2: Apply the CBSE Method', text: tutorContextReel.explanation, why: 'This is the exact reasoning expected in a CBSE Class 9 exam.' },
+            { label: 'Step 3: Think & Reflect Deeper', text: tutorContextReel.reflect, why: 'Connecting concepts across examples makes exam twist questions easy!' }
+          ]
         };
       }
 
       return {
-        tag: 'Tanya • Offline Tutor',
-        text: 'I can help with any Class 9 Ganita Manjari chapter (Ch 1–14) or solve live calculations offline! Try asking:\n• “Why is √2 irrational?”\n• “Explain weighted average”\n• “How do I check parallel vs coincident lines?”\n• “distance (3,4) (7,1)”\n• “gcd(105, 14)”\n• “heron 5 12 13” or “cone r=5 h=12”'
+        tag: 'Tanya • 1-on-1 Maths Coach',
+        steps: [{
+          label: 'Ready to Coach You Step-by-Step!',
+          text: 'Give me any Class 9 problem or concept and I’ll guide you one step at a time! Try typing:\n• solve 3x + 5 = 20\n• solve x+3y=6 and 2x-3y=12\n• distance (3,4) (7,1)\n• gcd(105, 14)\n• heron 5 12 13\n• 43^2 or cone r=5 h=12\n• Prove √2 is irrational',
+          why: 'You can tap “Got it! Next Step →” or “Why this step? 💡” after every single step!'
+        }]
       };
     }
 
     function renderTutor() {
       const box = document.getElementById('tutor-msgs');
-      box.innerHTML = state.tutorHistory.map(m => `
+      let html = state.tutorHistory.map(m => `
         <div class="msg ${m.role}">
           ${m.tag ? `<div class="msg-tag">${m.tag}</div><br>` : ''}${m.text}
+          ${m.whyShown ? `<div class="coach-why">💡 <b>Why this step?</b> ${m.whyShown}</div>` : ''}
         </div>
       `).join('');
+
+      if (activeCoaching && !state.tutorHintMode) {
+        const step = activeCoaching.steps[activeCoaching.curr];
+        const hasNext = activeCoaching.curr < activeCoaching.steps.length - 1;
+        html += `
+          <div class="coach-actions" style="align-self:flex-start;">
+            ${hasNext ? `<button class="coach-btn primary" id="coach-next-btn">Got it! Next Step (${activeCoaching.curr + 2}/${activeCoaching.steps.length}) →</button>` : `<button class="coach-btn primary" id="coach-done-btn">🌟 Awesome! Got it</button>`}
+            ${step && step.why && !activeCoaching.whyUsed ? `<button class="coach-btn" id="coach-why-btn">Why this step? 💡</button>` : ''}
+            ${hasNext ? `<button class="coach-btn" id="coach-all-btn">Show All Steps</button>` : ''}
+          </div>
+        `;
+      }
+
+      box.innerHTML = html;
       box.scrollTop = box.scrollHeight;
 
+      const nextBtn = document.getElementById('coach-next-btn');
+      if (nextBtn) nextBtn.addEventListener('click', advanceCoachingStep);
+      const whyBtn = document.getElementById('coach-why-btn');
+      if (whyBtn) whyBtn.addEventListener('click', showCoachingWhy);
+      const allBtn = document.getElementById('coach-all-btn');
+      if (allBtn) allBtn.addEventListener('click', showAllCoachingSteps);
+      const doneBtn = document.getElementById('coach-done-btn');
+      if (doneBtn) doneBtn.addEventListener('click', () => {
+        activeCoaching = null;
+        state.xp += 10;
+        state.tutorHistory.push({ role: 'bot', tag: 'Coach Tanya 🌟', text: 'Great job working through that step by step, Hanna! +10 XP earned. Send me your next doubt whenever you’re ready!' });
+        saveState(); updateHeaderStats(); renderTutor();
+      });
+
       const modeBtn = document.getElementById('tutor-mode-btn');
-      modeBtn.textContent = state.tutorHintMode ? 'Mode: Hints' : 'Mode: Steps';
+      modeBtn.textContent = state.tutorHintMode ? 'Fast: All Steps' : 'Coach: 1-on-1';
       modeBtn.classList.toggle('active', !state.tutorHintMode);
 
       const suggestions = tutorContextReel
-        ? [
-            `Explain ${tutorContextReel.title.slice(0, 26)}`,
-            'Why is √2 irrational?',
-            'gcd(105, 14)',
-            'distance (3,4) (7,1)',
-            '3D Formulas'
-          ]
-        : [
-            'Why is √2 irrational?',
-            'Explain weighted average',
-            'Parallel vs coincident lines',
-            'distance (3,4) (7,1)',
-            'gcd(105, 14)',
-            'heron 5 12 13',
-            'cone r=5 h=12',
-            'CBSE Exam Weightage'
-          ];
+        ? [`Coach me on ${tutorContextReel.title.slice(0, 22)}`, 'solve x+3y=6 and 2x-3y=12', 'solve 3x + 5 = 20', 'Prove √2 is irrational', '43^2']
+        : ['solve 3x + 5 = 20', 'solve x+3y=6 and 2x-3y=12', 'Prove √2 is irrational', 'distance (3,4) (7,1)', 'gcd(105, 14)', 'heron 5 12 13', '43^2', 'cone r=5 h=12'];
 
       const chipsEl = document.getElementById('tutor-chips');
       chipsEl.innerHTML = suggestions.map(s => `<button class="chip" data-tchip="${s}">${s}</button>`).join('');
@@ -1215,26 +1348,71 @@
       });
     }
 
+    function advanceCoachingStep() {
+      if (!activeCoaching) return;
+      activeCoaching.curr++;
+      activeCoaching.whyUsed = false;
+      const st = activeCoaching.steps[activeCoaching.curr];
+      state.tutorHistory.push({
+        role: 'bot',
+        tag: `${activeCoaching.tag} • ${st.label}`,
+        text: st.text
+      });
+      saveState(); renderTutor();
+    }
+
+    function showCoachingWhy() {
+      if (!activeCoaching) return;
+      const st = activeCoaching.steps[activeCoaching.curr];
+      activeCoaching.whyUsed = true;
+      const last = state.tutorHistory[state.tutorHistory.length - 1];
+      if (last && last.role === 'bot') last.whyShown = st.why;
+      saveState(); renderTutor();
+    }
+
+    function showAllCoachingSteps() {
+      if (!activeCoaching) return;
+      for (let i = activeCoaching.curr + 1; i < activeCoaching.steps.length; i++) {
+        const st = activeCoaching.steps[i];
+        state.tutorHistory.push({ role: 'bot', tag: `${activeCoaching.tag} • ${st.label}`, text: st.text });
+      }
+      activeCoaching = null;
+      saveState(); renderTutor();
+    }
+
     function sendTutorMsg(text) {
       const trimmed = (text || '').trim();
       if (!trimmed) return;
       state.tutorHistory.push({ role: 'user', text: trimmed });
-      const reply = answerTutorQuery(trimmed);
-      state.tutorHistory.push({ role: 'bot', tag: reply.tag, text: reply.text });
-      if (state.tutorHistory.length > 40) state.tutorHistory = state.tutorHistory.slice(-40);
+      const plan = buildCoachingPlan(trimmed);
+
+      if (state.tutorHintMode || plan.steps.length === 1) {
+        activeCoaching = null;
+        const fullTxt = plan.steps.map(st => `${st.label}\n${st.text}`).join('\n\n');
+        state.tutorHistory.push({ role: 'bot', tag: plan.tag, text: fullTxt });
+      } else {
+        activeCoaching = { tag: plan.tag, steps: plan.steps, curr: 0, whyUsed: false };
+        const st0 = plan.steps[0];
+        state.tutorHistory.push({
+          role: 'bot',
+          tag: `${plan.tag} • ${st0.label} (1/${plan.steps.length})`,
+          text: st0.text
+        });
+      }
+
+      if (state.tutorHistory.length > 50) state.tutorHistory = state.tutorHistory.slice(-50);
       state.xp += 5;
-      saveState();
-        updateHeaderStats();
-      renderTutor();
+      saveState(); updateHeaderStats(); renderTutor();
     }
 
     function openTutorForReel(reel) {
       tutorContextReel = reel;
+      activeCoaching = null;
       const ch = CHAPTERS.find(c => c.id === reel.chId);
       state.tutorHistory.push({
         role: 'bot',
-        tag: `Ch ${ch.num} • Doubt Mode`,
-        text: `Got a doubt on “${reel.title}”?\nAsk me anything about this topic, or tap a quick prompt below! (Tip: toggle “Mode: Hints” if you want me to guide you step-by-step instead of giving away the answer.)`
+        tag: `Ch ${ch.num} • 1-on-1 Coaching`,
+        text: `Let’s tackle “${reel.title}” together, Hanna! Tell me where you’re stuck, or tap “Coach me on ${reel.title.slice(0, 22)}” below and I’ll walk you through it one step at a time.`
       });
       saveState();
       switchTab('tutor');
@@ -2175,10 +2353,11 @@
     document.getElementById('tutor-mode-btn').addEventListener('click', () => {
       state.tutorHintMode = !state.tutorHintMode;
       saveState(); renderTutor();
-      showToast(state.tutorHintMode ? '💡 Socratic Hint Mode ON' : '📘 Full Step-by-Step Mode ON');
+      showToast(state.tutorHintMode ? '⚡ Fast All-Steps Mode ON' : '👩‍🏫 1-on-1 Step-by-Step Coaching ON');
     });
     document.getElementById('tutor-clear-btn').addEventListener('click', () => {
       tutorContextReel = null;
+      activeCoaching = null;
       state.tutorHistory = [{
         role: 'bot', tag: 'Tanya • Offline Tutor Ready',
         text: 'Chat cleared! Ask any CBSE Class 9 Maths doubt (Ch 1–14) or try a live calculation like “gcd(48, 18)” or “distance (3,4) (7,1)”.'

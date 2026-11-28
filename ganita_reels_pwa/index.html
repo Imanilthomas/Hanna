@@ -1224,25 +1224,7 @@
       if (state.tutorHistory.length > 40) state.tutorHistory = state.tutorHistory.slice(-40);
       state.xp += 5;
       saveState();
-  
-    // Light Pink Theme Switcher
-    function applyTheme(themeId) {
-      state.theme = themeId || 'blossom';
-      document.documentElement.setAttribute('data-theme', state.theme);
-      document.querySelectorAll('.theme-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.setTheme === state.theme);
-      });
-    }
-    document.querySelectorAll('.theme-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        applyTheme(btn.dataset.setTheme);
-        saveState();
-        showToast('🎨 Switched to ' + btn.textContent.trim() + '!');
-      });
-    });
-    applyTheme(state.theme);
-
-    updateHeaderStats();
+        updateHeaderStats();
       renderTutor();
     }
 
@@ -2214,6 +2196,23 @@
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
+
+    // Light Pink Theme Switcher
+    function applyTheme(themeId) {
+      state.theme = themeId || 'blossom';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === state.theme);
+      });
+    }
+    document.querySelectorAll('.theme-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.setTheme);
+        saveState();
+        showToast('🎨 Switched to ' + btn.textContent.trim() + '!');
+      });
+    });
+    applyTheme(state.theme);
 
     updateHeaderStats();
     renderStories();

@@ -1,0 +1,14 @@
+Hanna Thrives Maths! — iPad Offline Installation Guide
+=============================================
+Because iPadOS requires a one-time HTTPS URL to install a Progressive Web App (PWA) for permanent offline use:
+
+Option 1 (Fastest — Free, 60 seconds):
+1. Unzip this folder on your computer or iPad.
+2. Go to https://app.netlify.com/drop (or push the folder to GitHub Pages).
+3. Drag and drop the unzipped "ganita_reels_pwa" folder onto Netlify Drop.
+4. Open the generated https://... link in Safari on your iPad.
+5. Tap the Share button (square with upward arrow) -> "Add to Home Screen" -> "Add".
+6. Open Hanna Thrives Maths! from your iPad Home Screen. Turn on Airplane Mode to test — it works 100% offline with all XP, bookmarks, and Weak Spots saved locally!
+
+Option 2 (Zero-Hosting Single File):
+You can also save index.html directly to the iPad Files app and open it in Safari anytime offline.
